@@ -25,7 +25,6 @@ class AcuarioDialog(BaseDialog):
         # Configura el formulario
         self.frame = AcuarioForm()
         self.frame_image = ImageForm(self, "FOTOGRAFIAS_ACUARIO")
-        self.frame.setFixedWidth(650)
         self.layout_form_data.addWidget(self.frame)
         self.layout_form_data.addWidget(self.frame_image)
         self.set_tab_order()

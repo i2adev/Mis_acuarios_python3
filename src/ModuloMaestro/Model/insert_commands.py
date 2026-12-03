@@ -709,7 +709,7 @@ class InsertCmd:
     """
 
     # kH
-    INSERT_UNIDAD_KH = """
+    INSERT_UNIDADES_KH = """
     INSERT INTO UNIDADES_KH (UNIDAD_KH, SIMBOLO, DESCRIPCION) VALUES
     ('Grado alemán de dureza de carbonatos', '°dKH', 'Unidad habitual en acuariofilia. 1 °dKH equivale a 17,848 mg/L de CaCO3.'),
     ('Miligramos por litro de CaCO3', 'mg/L CaCO3', 'Unidad de concentración equivalente de carbonato cálcico.'),
@@ -760,4 +760,49 @@ class InsertCmd:
     ('Gramos por mililitro', 'g/mL', 'Masa en gramos por mililitro de solución.'),
     ('Kilogramos por litro', 'kg/L', 'Masa en kilogramos por litro de solución.'),
     ('Gravedad específica', 'SG', 'Relación entre la densidad de la muestra y la densidad del agua de referencia. Adimensional.');
+    """
+    # Volumen
+    INSERT_UNIDADES_VOLUMEN = """
+    INSERT INTO UNIDADES_VOLUMEN (UNIDAD, SIMBOLO, DESCRIPCION) VALUES
+    ('Microlitro', 'µL', 'Unidad de volumen equivalente a una millonésima de litro.'),
+    ('Mililitro', 'mL', 'Unidad de volumen equivalente a una milésima de litro.'),
+    ('Centilitro', 'cL', 'Unidad de volumen equivalente a una centésima de litro.'),
+    ('Decilitro', 'dL', 'Unidad de volumen equivalente a una décima de litro.'),
+    ('Litro', 'L', 'Unidad habitual para expresar la capacidad de los acuarios y recipientes.'),
+    ('Decalitro', 'daL', 'Unidad de volumen equivalente a diez litros.'),
+    ('Hectolitro', 'hL', 'Unidad de volumen equivalente a cien litros.'),
+    ('Metro cúbico', 'm³', 'Unidad del Sistema Internacional. Equivale a 1000 litros.'),
+    ('Pulgada cúbica', 'in³', 'Unidad imperial de volumen. 1 in³ ≈ 16,387 mL.'),
+    ('Pie cúbico', 'ft³', 'Unidad imperial de volumen. 1 ft³ ≈ 28,3168 litros.'),
+    ('Galón estadounidense', 'gal US', 'Unidad de volumen estadounidense. 1 gal US ≈ 3,7854 litros.'),
+    ('Galón imperial', 'gal UK', 'Unidad de volumen británica. 1 gal UK ≈ 4,5461 litros.');
+    """
+
+    # Masa
+    INSERT_UNIDADES_MASA = """
+    INSERT INTO UNIDADES_MASA (UNIDAD, SIMBOLO, DESCRIPCION) VALUES
+    ('Microgramo', 'µg', 'Unidad de masa equivalente a una millonésima de gramo.'),
+    ('Miligramo', 'mg', 'Unidad de masa equivalente a una milésima de gramo.'),
+    ('Gramo', 'g', 'Unidad básica de masa utilizada habitualmente en acuariofilia.'),
+    ('Kilogramo', 'kg', 'Unidad de masa equivalente a mil gramos.'),
+    ('Tonelada', 't', 'Unidad de masa equivalente a mil kilogramos.'),
+    ('Onza', 'oz', 'Unidad de masa del sistema anglosajón. Equivale aproximadamente a 28,35 gramos.'),
+    ('Libra', 'lb', 'Unidad de masa del sistema anglosajón. Equivale aproximadamente a 453,59 gramos.');
+    """
+
+    # Concentración
+    INSERT_UNIDADES_CONCENTRACION = """
+    INSERT INTO UNIDADES_CONCENTRACION (UNIDAD, SIMBOLO, DESCRIPCION) VALUES
+    ('Microgramo por litro', 'µg/L', 'Concentración equivalente a un microgramo de sustancia por litro de agua.'),
+    ('Miligramo por litro', 'mg/L', 'Concentración equivalente a un miligramo de sustancia por litro de agua.'),
+    ('Gramo por litro', 'g/L', 'Concentración equivalente a un gramo de sustancia por litro de agua.'),
+    ('Microgramo por mililitro', 'µg/mL', 'Concentración equivalente a un microgramo de sustancia por mililitro.'),
+    ('Miligramo por mililitro', 'mg/mL', 'Concentración equivalente a un miligramo de sustancia por mililitro.'),
+    ('Gramo por mililitro', 'g/mL', 'Concentración equivalente a un gramo de sustancia por mililitro.'),
+    ('Partes por millón', 'ppm', 'Unidad de concentración equivalente aproximadamente a mg/L en agua diluida.'),
+    ('Partes por billón', 'ppb', 'Unidad de concentración equivalente aproximadamente a µg/L en agua diluida.'),
+    ('Porcentaje', '%', 'Concentración expresada como proporción porcentual.'),
+    ('Milimol por litro', 'mmol/L', 'Concentración de cantidad de sustancia expresada en milimoles por litro.'),
+    ('Micromol por litro', 'µmol/L', 'Concentración de cantidad de sustancia expresada en micromoles por litro.'),
+    ('Miliequivalente por litro', 'mEq/L', 'Concentración de equivalentes químicos por litro de disolución.');
     """

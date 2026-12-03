@@ -93,8 +93,35 @@ class MainViewController(BaseController):
     def modulo_proyecto_click(self):
         """ Abre el módulo proyecto. """
 
-        ctrl = ModuloProyectoController()
-        ctrl.show(globales.CURRENT_PROJECT_ID, globales.CURRENT_ACUARIUM_ID)
+        # Obtenemos el proyecto y acuario por defecto
+        proyecto = globales.CONFIG_MANAGER.get_value(
+            section="cuenta",
+            key="proyecto_por_defecto",
+        )
+        acuario = globales.CONFIG_MANAGER.get_value(
+            section="cuenta",
+            key="acuario_por_defecto",
+        )
+
+        # if not proyecto:
+        #     QMessageBox.warning(
+        #         self._view,
+        #         self._view.window_title,
+        #         ("NO EXISTE NINGÚN PROYECTO.\n"
+        #          "DEBES CREAR UNO ANTES DE CONTINUAR."
+        #          )
+        #     )
+        #     return
+
+        print(
+            f"""
+PROYECTO {proyecto}
+ACUARIO {acuario}
+        """
+        )
+
+        ctrl = ModuloProyectoController(proyecto, acuario)
+        ctrl.show(ctrl.id_proyecto, ctrl.id_acuario)
 
     def modulo_configuracion_click(self):
         """ Abre el módulo configuración. """

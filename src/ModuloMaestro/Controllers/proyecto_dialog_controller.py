@@ -4,7 +4,7 @@ Fecha: 08/10/2025
 Comentarios:
     Controlador del cuadro de diálogo de inserción de urna.
 """
-
+import globales
 from ModuloMaestro.Controllers.proyecto_controller import ProyectoController
 from ModuloMaestro.Model.DAO.proyecto_dao import ProyectoDAO
 from ModuloMaestro.Model.Entities.proyecto_entity import ProyectoEntity
@@ -55,9 +55,9 @@ class ProyectoDialogController(ProyectoController):
         # Botones
         self._view.button_accept.clicked.connect(self.dialog_accept)
         self._view.button_cancel.clicked.connect(self.dialog_cancel)
-        self._view.frame.button_insert_material.clicked.connect(
-            self._open_material_urna_dialog
-        )
+        # self._view.frame.button_insert_material.clicked.connect(
+        #     self._open_material_urna_dialog
+        # )
 
     def dialog_accept(self):
         """ Se acepta el diálogo. """
@@ -77,16 +77,17 @@ class ProyectoDialogController(ProyectoController):
         self._proyecto_result = ProyectoEntity(
             id=res.value,
             num=None,
-            id_usuario=globales.CURRENT_USER.id_usuario,
             nombre=self._view.frame.edit_nombre_proyecto.text(),
             id_estado=self._view.frame.combo_estado_proyecto.currentData(),
             fecha_inicio=int(
-                self._view.frame.date_inicio.dateTime().toSecsSinceEpoch()
+                # self._view.frame.date_inicio.dateTime().toSecsSinceEpoch()
+                self._view.frame.date_inicio.date().toJulianDay()
             ),
             fecha_fin=int(
-                self._view.frame.date_fin.dateTime().toSecsSinceEpoch()
+                # self._view.frame.date_fin.dateTime().toSecsSinceEpoch()
+                self._view.frame.date_fin.date().toJulianDay()
             ),
-            motivo_cierre=self._view.frame.edit_motivo_cierre_proyecto.text(),
+            motivo_cierre=self._view.frame.edit_motivo_cierre.text(),
             descripcion=self._view.frame.text_descripcion.toPlainText()
             if self._view.frame.text_descripcion.toPlainText()
             else ""
@@ -96,7 +97,7 @@ class ProyectoDialogController(ProyectoController):
         self._view.accept()
 
     def dialog_cancel(self):
-        """ Cancela el dialogo. """
+        """ Cancela el diálogo. """
 
         self._view.reject()
 

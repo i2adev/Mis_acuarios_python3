@@ -244,6 +244,59 @@ class AcuarioDAO(BaseDAO):
         pass
 
     # ------------------------------------------------------------------
+    def acuario_exists(self, id_proyecto: int | None = None) -> Result:
+        """
+        Específica sí existe algún acuario en el proyecto.
+        :param id_proyecto: Id del proyecto a comprobar si contiene acuarios.
+        """
+
+        if id_proyecto is not None:
+            sql = (
+                """
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM ACUARIOS
+                    WHERE ID_PROYECTO = :idp
+                ) AS EXISTEN_REGISTROS;
+                """
+            )
+        else:
+            sql = (
+                """
+                SELECT EXISTS (
+                    SELECT 1
+                    FROM ACUARIOS
+                ) AS EXISTEN_REGISTROS;
+                """
+            )
+
+        try:
+            with self.db.conn as con:
+                cur = con.cursor()
+                if id_proyecto is not None:
+                    cur.execute(sql, {"idp": id_proyecto})
+                else:
+                    cur.execute(sql)
+                existe = bool(cur.fetchone()[0])
+                return Result.success(existe)
+
+        except sqlite3.IntegrityError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[INTEGRITY ERROR]\n {e}")
+        except sqlite3.OperationalError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[OPERATIONAL ERROR]\n {e}")
+        except sqlite3.ProgrammingError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[PROGRAMMING ERROR]\n {e}")
+        except sqlite3.DatabaseError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[DATABASE ERROR]\n {e}")
+        except sqlite3.Error as e:
+            # traceback.print_exc()
+            return Result.failure(f"[SQLITE ERROR]\n {e}")
+
+    # ------------------------------------------------------------------
     def get_list_combo_by_project(self, id_proyecto: int) -> Result:
         """
         Obtiene una lista ligera para combos (ID y texto visible) por usuario.

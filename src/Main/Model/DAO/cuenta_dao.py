@@ -2,7 +2,7 @@
 Autor:      Inigo Iturriagaetxebarria
 Fecha:      15/09/2025
 Comentarios:
-    Módulo que contiene el DAO de la URNA.
+    Módulo que contiene el DAO de la cuenta.
 """
 import sqlite3
 
@@ -10,14 +10,14 @@ import bcrypt
 
 from Main.Model.DAO.base_dao import BaseDAO
 from Services.Database.database import DBManager
-from Main.Model.Entities.usuario_entity import UsuarioEntity
+from Main.Model.Entities.cuenta_entity import CuentaEntity
 from Services.Result.result import Result
 
 
-class UsuarioDAO(BaseDAO):
+class CuentaDAO(BaseDAO):
     """
     Clase que gestiona las operaciones en la base de datos de la entidad
-    UsuarioEntity.
+    CuentaEntity.
     """
 
     def __init__(self):
@@ -43,7 +43,7 @@ class UsuarioDAO(BaseDAO):
                       IFNULL(PRIMER_APELLIDO, '') || ' ' 
                           || IFNULL(SEGUNDO_APELLIDO, '') || ', ' 
                           || IFNULL(NOMBRE, '') AS VALUE
-            FROM      USUARIOS;
+            FROM      CUENTA;
             """
         )
 
@@ -53,7 +53,7 @@ class UsuarioDAO(BaseDAO):
                 cur.execute(sql)
                 rows = cur.fetchall()
                 valores = [
-                    UsuarioEntity(
+                    CuentaEntity(
                         id=f["ID"],
                         nombre=f["VALUE"],
                     )
@@ -78,7 +78,7 @@ class UsuarioDAO(BaseDAO):
             return Result.failure(f"[SQLITE ERROR]\n {e}")
 
     # ------------------------------------------------------------------
-    def insert(self, ent: UsuarioEntity) -> Result:
+    def insert(self, ent: CuentaEntity) -> Result:
         """
         Inserta un nuevo registro y devuelve el ID generado.
         :param ent: Entidad derivada de BaseEntity
@@ -86,10 +86,10 @@ class UsuarioDAO(BaseDAO):
 
         sql = (
             """
-            INSERT INTO USUARIOS    (NOMBRE, PRIMER_APELLIDO, SEGUNDO_APELLIDO, 
-                                    NICK_USUARIO, PASSWORD)
+            INSERT INTO CUENTA    (NOMBRE, PRIMER_APELLIDO, SEGUNDO_APELLIDO, 
+                                    NICK_USUARIO, HAS_PASSWORD, PASSWORD)
             VALUES                  (:nombre, :apellido1, :apellido2, :nick, 
-                                    :password);
+                                    :has_p, :password);
             """
         )
         params = {
@@ -97,6 +97,7 @@ class UsuarioDAO(BaseDAO):
             "apellido1": ent.apellido1,
             "apellido2": ent.apellido2,
             "nick": ent.nick,
+            "has_p": ent.has_password,
             "password": self.hash_password(ent.password)
         }
 
@@ -122,7 +123,7 @@ class UsuarioDAO(BaseDAO):
             return Result.failure(f"[SQLITE ERROR]\n {e}")
 
     # ------------------------------------------------------------------
-    def update(self, ent: UsuarioEntity) -> Result:
+    def update(self, ent: CuentaEntity) -> Result:
         """
         Actualiza el registro en la base de datos. Devuelve el ID de la entidad
         modificada.
@@ -131,11 +132,12 @@ class UsuarioDAO(BaseDAO):
 
         sql = (
             """
-            UPDATE USUARIOS
+            UPDATE CUENTA
             SET    NOMBRE = :nombre,
                    PRIMER_APELLIDO = :apellido1,
                    SEGUNDO_APELLIDO = :apellido2,
                    NICK_USUARIO = :nick,
+                   HAS_PASSWORD = :has_p
                    PASSWORD = :password
              WHERE ID_USUARIO = :id;
             """
@@ -146,6 +148,7 @@ class UsuarioDAO(BaseDAO):
             "apellido1": ent.apellido1,
             "apellido2": ent.apellido2,
             "nick": ent.nick,
+            "has_p": ent.has_password,
             "password": self.hash_password(ent.password)
         }
 
@@ -178,7 +181,7 @@ class UsuarioDAO(BaseDAO):
         """
         sql = (
             """
-            DELETE FROM USUARIOS
+            DELETE FROM CUENTA
             WHERE       ID_USUARIO = :id;
             """
         )
@@ -219,7 +222,7 @@ class UsuarioDAO(BaseDAO):
                     SEGUNDO_APELLIDO AS APELLIDO2,
                     NICK_USUARIO AS NICK,
                     PASSWORD AS PASSWORD
-            FROM    USUARIOS
+            FROM    CUENTA
             WHERE   NICK_USUARIO = :nick;
             """
         )
@@ -234,12 +237,13 @@ class UsuarioDAO(BaseDAO):
                 if not row:
                     return Result.failure("ERROR DE AUTENTICACIÓN")
 
-                usuario = UsuarioEntity(
+                usuario = CuentaEntity(
                     id=row["ID"],
                     nombre=row["NOMBRE"],
                     apellido1=row["APELLIDO1"],
                     apellido2=row["APELLIDO2"],
                     nick=row["NICK"],
+                    has_password=row["HAS_PASSWORD"],
                     password=row["PASSWORD"])
 
                 # Validamos las credencfiales
@@ -247,6 +251,43 @@ class UsuarioDAO(BaseDAO):
                     return Result.success(usuario)
                 else:
                     return Result.failure("ERROR DE AUTENTICACIÓN")
+
+        except sqlite3.IntegrityError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[INTEGRITY ERROR]\n {e}")
+        except sqlite3.OperationalError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[OPERATIONAL ERROR]\n {e}")
+        except sqlite3.ProgrammingError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[PROGRAMMING ERROR]\n {e}")
+        except sqlite3.DatabaseError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[DATABASE ERROR]\n {e}")
+        except sqlite3.Error as e:
+            # traceback.print_exc()
+            return Result.failure(f"[SQLITE ERROR]\n {e}")
+
+    def account_exists(self) -> Result:
+        """
+        Específica sí existe alguna cuenta.
+        """
+
+        sql = (
+            """
+            SELECT EXISTS (
+                SELECT 1
+                FROM CUENTA
+            ) AS EXISTEN_REGISTROS;
+            """
+        )
+
+        try:
+            with self.db.conn as con:
+                cur = con.cursor()
+                cur.execute(sql)
+                existe = bool(cur.fetchone()[0])
+                return Result.success(existe)
 
         except sqlite3.IntegrityError as e:
             # traceback.print_exc()

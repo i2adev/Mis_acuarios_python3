@@ -63,8 +63,8 @@ class AcuarioDialogController(AcuarioController):
         self._view.frame.button_insert_tipo_acuario.clicked.connect(
             self._open_tipo_acuario_dialog
         )
-        self._view.frame.button_insert_material.clicked.connect(
-            self._open_material_urna_dialog
+        self._view.frame.button_insert_urna.clicked.connect(
+            self._open_urna_dialog
         )
         self._view.frame.button_color.clicked.connect(self._choose_color)
         self._view.button_accept.clicked.connect(self.dialog_accept)
@@ -87,25 +87,25 @@ class AcuarioDialogController(AcuarioController):
         # Configuramos la entidad
         self._acuario_result = AcuarioEntity(
             id=res.value,
-            id_proyecto=self._view.frame.combo_proyecto.text(),
+            id_proyecto=self._view.frame.combo_proyecto.currentData(),
             num=None,
             cod_color=self._view.frame.edit_cod_color.text(),
-            nombre=self._view.frame.edit_nombre_acuarfio.text(),
+            nombre=self._view.frame.edit_nombre_acuario.text(),
             id_urna=self._view.frame.combo_urna.currentData(),
             id_tipo=self._view.frame.combo_tipo_acuario.currentData(),
-            volumen_neto=self._view.frame.edit_volumen_neto.text(),
+            volumen_neto=self._view.frame.edit_vol_neto.text(),
             fecha_montaje=int(
-                self._view.frame.fecha_montaje.dateTime().toSecsSinceEpoch()
+                self._view.frame.fecha_montaje.date().toJulianDay()
             ),
             fecha_inicio_ciclado=int(
-                self._view.frame.fecha_inicio_ciclado.dateTime().toSecsSinceEpoch()
+                self._view.frame.fecha_inicio_ciclado.date().toJulianDay()
             ),
             fecha_fin_ciclado=int(
-                self._view.frame.fecha_fin_ciclado.dateTime().toSecsSinceEpoch()
+                self._view.frame.fecha_fin_ciclado.date().toJulianDay()
             ),
             ubicacion_acuario=self._view.frame.edit_ubicacion_acuario.text(),
             fecha_desmontaje=int(
-                self._view.frame.fecha_desmontaje.dateTime().toSecsSinceEpoch()
+                self._view.frame.fecha_desmontaje.date().toJulianDay()
             ),
             motivo_desmontaje=self._view.frame.edit_motivo_desmontaje.text(),
             descripcion=self._view.frame.text_descripcion.toPlainText()

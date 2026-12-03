@@ -1,6 +1,23 @@
 ﻿/===============================================================================
 FECHA		DESCRIPCIÓN
 ----------  --------------------------------------------------------------------
+30/11/2026  SE MODIFICA EL INICIO DE ARRANQUE PARA QUE EN EL ARRANQUE, EN
+            CASO DEE QUE NO EXISTA NINGÚN PROYECTO, PREGUNTE AL USUARIO SI
+            DESEA CREAR UNO. EN CASO AFIRMATIVO, SE CREARÁ UNO.
+
+            -   DONE:   SE AÑADE LA FUNCION PARA DETERMINAR SI EXISTE ALGÚN
+                        PROYECTO AL DAO DEL PROYECTO.
+            -   DONE:   SE AÑADE LA FUNCION PARA DETERMINAR SI EXISTE ALGÚN
+                        ACUARIO AL DAO DEL ACUARIO.
+
+            -   DONE:   SE REDISEÑA EL LOGÍN DE LA APLICACIÓN.
+                -   DONE:   SE CREA LA FUNCIÓN QUE DETERMINA SI YA EXISTE UAN
+                            CUANTA CREADA.
+                -   DONE:   SE CREA EL FORMULARIO DE CUENTA.
+                    -   DONE:   SE CREA EL FRAME.
+                    -   DONE:   SE CREA EL DIALOGO.
+                    -   DONE:   SE CREA LE CONTROLADOR.
+
 27/11/2026  SE MODIFICAN LOS TIPS DE LOS CONTROLES PARA ESPECIFICAR LAS
             UNIDADES.
 

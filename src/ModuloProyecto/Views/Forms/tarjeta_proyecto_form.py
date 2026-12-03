@@ -205,14 +205,13 @@ class TarjetaProyectoFrame(QFrame):
         self.button_opciones.setCursor(
             QCursor(Qt.CursorShape.PointingHandCursor)
         )
-
         self.button_opciones.setFixedSize(50, 50)
-
         self.button_opciones.setStyleSheet("""
             QPushButton {
                 background-color: transparent;
                 border: none;
                 font-size: 18pt;
+                text-align: center;
             }
 
             QPushButton:hover {

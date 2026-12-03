@@ -8,12 +8,12 @@ Comentarios:
 import re
 
 from PyQt6.QtCore import QRegularExpression
-from PyQt6.QtWidgets import QLineEdit
+from PyQt6.QtWidgets import QCheckBox, QLineEdit
 
 from Services.Result.result import Result
 
 
-class UsuarioValidator:
+class CuentaValidator:
     """ Valida el formulario de la creación de cuenta de usuario. """
 
     @staticmethod
@@ -110,10 +110,19 @@ class UsuarioValidator:
         return Result.success(0)
 
     @staticmethod
-    def validate_password(widget1: QLineEdit, widget2: QLineEdit):
+    def validate_password(
+            edit_pwd1: QLineEdit,
+            edit_pwd2: QLineEdit,
+            check_pwd: QCheckBox):
         """ Valida la contraseña. """
-        password = widget1.text()
-        password_confirm = widget2.text()
+
+        # En caso de que no se requiera contraseña
+        if not check_pwd.isChecked():
+            return Result.success(0)
+
+        # Se configura la contraseña
+        password = edit_pwd1.text()
+        password_confirm = edit_pwd2.text()
 
         # Determina si las 2 contraseñas son iguales
         if password != password_confirm:

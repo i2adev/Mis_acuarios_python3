@@ -15,18 +15,30 @@ from PyQt6.QtGui import QFontDatabase, QIcon
 from PyQt6.QtWidgets import QApplication, QDialog, QMessageBox
 
 import globales
-from Main.Controllers.login_controller import LoginDialogController
+from Main.Controllers.cuenta_controller import CuentaDialogController
 from Main.Model.DAO.base_dao import BaseDAO
+from Main.Views.cuenta_dialog import CuentaDialog
 from Main.main_view_controller import MainViewController
-from Main.Model.DAO.usuario_dao import UsuarioDAO
-from Main.Model.Entities.usuario_entity import UsuarioEntity
+from Main.Model.DAO.cuenta_dao import CuentaDAO
+from Main.Model.Entities.cuenta_entity import CuentaEntity
 from Main.Views.login_dialog import LoginDialog
 import os
 
 # Versión del programa
-__version__ = "0.51.4"
+__version__ = "0.52.1"
 
+from ModuloMaestro.Controllers.acuario_dialog_controller import \
+    AcuarioDialogController
+from ModuloMaestro.Controllers.proyecto_dialog_controller import \
+    ProyectoDialogController
+from ModuloMaestro.Model.DAO.acuario_dao import AcuarioDAO
+from ModuloMaestro.Model.DAO.proyecto_dao import ProyectoDAO
+from ModuloMaestro.Model.Entities.acuario_entity import AcuarioEntity
+from ModuloMaestro.Model.Entities.proyecto_entity import ProyectoEntity
+from ModuloMaestro.Views.Dialogs.acuario_dialog import AcuarioDialog
+from ModuloMaestro.Views.Dialogs.proyecto_dialog import ProyectoDialog
 from Services.ConfigManager.config_manager import ConfigManager
+from Services.Result.result import Result
 
 
 def excepthook(exc_type, exc_value, exc_traceback):
@@ -80,59 +92,17 @@ def main():
     # Carga las fuentes desde el recurso
     _ = load_directory_fonts(globales.PATH_FONTS)
 
-    # # Limpia la base de datos
-    # msg = BaseDAO.clean_database()
-    # if msg.is_success:
-    #     res = BaseDAO.fill_essential_info()
-    #     if not res.is_success:
-    #         QMessageBox.information(
-    #             None,
-    #             "LIMPIEZA DE BASE DE DATOS",
-    #             res.error_msg
-    #         )
-    #         return
-    #
-    #     QMessageBox.information(
-    #         None,
-    #         "LIMPIEZA DE BASE DE DATOS",
-    #         msg.value
-    #     )
-    # else:
-    #     QMessageBox.warning(
-    #         None,
-    #         "LIMPIEZA DE BASE DE DATOS",
-    #         msg.error_msg
-    #     )
+    # limpia la base de datos
+    # clean_db()
 
-    # # Se implementa la copia de la base de datos a fiche sql
-    # origen = str(Path(__file__).resolve().parent /
-    #         "Services" / "Database" / "MISACUARIOS.sqlite3")
-    #
-    # destino = str(Path(__file__).resolve().parent /
-    #         "Services" / "Database" / "Backup.sql")
-    #
-    # if BaseDAO.export_db_sql(origen, destino):
-    #     QMessageBox.information(
-    #         None,
-    #         "BACKUP DE LA BASE DE DATOS",
-    #         f"""
-    #         SE HA COPIADO LA ESTRUCTURA Y LOS DATOS DE LA BASE DE DATOS:
-    #         - ORIGEN:   {origen}
-    #         - DESTINO:  {destino}
-    #         """
-    #     )
-    # else:
-    #     QMessageBox.warning(
-    #         None,
-    #         "BACKUP DE LA BASE DE DATOS",
-    #         "NO SE HA PODIDO REALIZAR EL BACKUP"
-    #     )
+    # Se implementa la copia de la base de datos a fichero sql
+    # backup_db()
 
     # Arranque inicial
     # view = LoginDialog()
-    # dao = UsuarioDAO()
-    # mod = UsuarioEntity()
-    # ctrl = LoginDialogController(view, dao, mod)
+    # dao = CuentaDAO()
+    # mod = CuentaEntity()
+    # ctrl = CuentaDialogController(view, dao, mod)
     # res = ctrl.show_modal()
 
     # res = QDialog.DialogCode.Accepted
@@ -146,6 +116,15 @@ def main():
     # else:
     #     # Cancelado → salir de la aplicación
     #     sys.exit(0)
+
+    # Inicializa la cuenta
+    account_init()
+
+    # Inicializa el proyecto
+    project_init()
+
+    # Inicializa el acuario
+    acuario_init()
 
     ctrl = MainViewController()
     ctrl.show()
@@ -181,6 +160,276 @@ def load_directory_fonts(dir_path: str) -> list:
 
     # 3. Devuelve la lista de fuentes
     return loaded_fonts
+
+
+def clean_db():
+    """ Limpia la base de datos eliminando todos los datos. """
+
+    msg = BaseDAO.clean_database()
+    if msg.is_success:
+        res = BaseDAO.fill_essential_info()
+        if not res.is_success:
+            QMessageBox.information(
+                None,
+                "LIMPIEZA DE BASE DE DATOS",
+                res.error_msg
+            )
+            return
+
+        QMessageBox.information(
+            None,
+            "LIMPIEZA DE BASE DE DATOS",
+            msg.value
+        )
+    else:
+        QMessageBox.warning(
+            None,
+            "LIMPIEZA DE BASE DE DATOS",
+            msg.error_msg
+        )
+
+
+def backup_db():
+    """ Realiza una copia de respaldo de la base de datos. """
+
+    origen = str(Path(__file__).resolve().parent /
+                 "Services" / "Database" / "MISACUARIOS.sqlite3")
+
+    destino = str(Path(__file__).resolve().parent /
+                  "Services" / "Database" / "Backup.sql")
+
+    if BaseDAO.export_db_sql(origen, destino):
+        QMessageBox.information(
+            None,
+            "BACKUP DE LA BASE DE DATOS",
+            f"""
+            SE HA COPIADO LA ESTRUCTURA Y LOS DATOS DE LA BASE DE DATOS:
+            - ORIGEN:   {origen}
+            - DESTINO:  {destino}
+            """
+        )
+    else:
+        QMessageBox.warning(
+            None,
+            "BACKUP DE LA BASE DE DATOS",
+            "NO SE HA PODIDO REALIZAR EL BACKUP"
+        )
+
+
+def project_exists() -> Result:
+    """
+    Determina si ya existe algún proyecto creado.
+    :returns: True si hay algún proyecto creado o False si no existe ningún
+     proyecto.
+    """
+
+    return ProyectoDAO().project_exists()
+
+
+def account_exists() -> Result:
+    """
+    Determina si ya existe alguna cuenta creada.
+    :returns: True si hay cuenta creada o False si no existe ninguna cuenta.
+    """
+
+    return CuentaDAO().account_exists()
+
+
+def acuario_exists() -> Result:
+    """
+    Determina si ya existe algún acuario creado.
+    :returns: True si hay algún acuario creado o False si no existe ningún
+     proyecto.
+    """
+
+    return AcuarioDAO().acuario_exists()
+
+
+def account_init():
+    # Chequea si existe la cuenta creada
+    rec = account_exists()
+
+    if not rec.is_success:
+        QMessageBox.warning(
+            None,
+            "INICIALIZACIÓN DE CUENTA",
+            rec.error_msg
+        )
+        sys.exit(0)
+
+    # En caso de que no exista
+    if not rec.value:
+        ques = QMessageBox.question(
+            None,
+            "INICIALIZACIÓN DE CUENTA",
+            (
+                "NO EXISTE NINGUNA CUENTA.\n"
+                "¿DESEA CREAR UNA NUEVA CUENTA?"
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes
+        )
+
+        if ques == QMessageBox.StandardButton.Yes:
+            open_cuenta_dialog()
+        else:
+            QMessageBox.information(
+                None,
+                "INICIALIZACIÓN DE CUENTA",
+                "EN CASO DE NO DESEAR CREAR UNA CUENTA, SE SALDRÁ DE LA "
+                "APLICACIÓN"
+            )
+            sys.exit(0)
+
+
+def project_init():
+    """ Inicializa el proyecto. """
+
+    # Chequea sí existe algún proyecto
+    rep = project_exists()
+    if not rep.is_success:
+        QMessageBox.warning(
+            None,
+            "INICIALIZACIÓN DE PROYECTO",
+            rep.error_msg
+        )
+        sys.exit(0)
+
+    # En caso de que no exista
+    if not rep.value:
+        ques = QMessageBox.question(
+            None,
+            "INICIALIZACIÓN DE PROYECTO",
+            (
+                "NO EXISTE NINGÚN PROYECTO.\n"
+                "¿DESEA CREAR UN NUEVO PROYECTO?"
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes
+        )
+
+        if ques == QMessageBox.StandardButton.Yes:
+            open_proyecto_dialog()
+        else:
+            QMessageBox.information(
+                None,
+                "INICIALIZACIÓN DE PROYECTO",
+                "EN CASO DE NO DESEAR CREAR UN PROYECTO, SE SALDRÁ DE LA "
+                "APLICACIÓN"
+            )
+            sys.exit(0)
+
+
+def acuario_init():
+    """ Inicializa el acuario. """
+
+    # Chequea sí existe algún proyecto
+    rea = acuario_exists()
+
+    if not rea.is_success:
+        QMessageBox.warning(
+            None,
+            "INICIALIZACIÓN DE ACUARIO",
+            rea.error_msg
+        )
+        sys.exit(0)
+
+    # En caso de que no exista
+    if not rea.value:
+        ques = QMessageBox.question(
+            None,
+            "INICIALIZACIÓN DE ACUARIO",
+            (
+                "NO EXISTE NINGÚN ACUARIO\n"
+                "¿DESEA CREAR UN NUEVO ACUARIO?"
+            ),
+            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+            QMessageBox.StandardButton.Yes
+        )
+
+        if ques == QMessageBox.StandardButton.Yes:
+            id_proyecto = globales.CONFIG_MANAGER.get_value(
+                section="cuenta",
+                key="proyecto_por_defecto",
+            )
+            open_acuario_dialog(id_proyecto)
+        else:
+            QMessageBox.information(
+                None,
+                "INICIALIZACIÓN DE ACUARIO",
+                "EN CASO DE NO DESEAR CREAR UN ACUARIO, SE SALDRÁ DE LA "
+                "APLICACIÓN"
+            )
+            sys.exit(0)
+
+
+def open_proyecto_dialog():
+    """ Abrimos el diálogo del proyecto. """
+
+    # Configuramos el CONTROLADOR
+    view = ProyectoDialog("CREAR PROYECTO")
+    dao = ProyectoDAO()
+    mod = ProyectoEntity()
+
+    ctrl = ProyectoDialogController(view, dao, mod)
+
+    # Muestra el diálogo
+    res = ctrl.show_modal()
+    if res.is_success:
+        globales.CONFIG_MANAGER.set_value(
+            section="cuenta",
+            key="proyecto_por_defecto",
+            value=res.value.id,
+        )
+
+        if globales.CONFIG_MANAGER.has_changes():
+            globales.CONFIG_MANAGER.save()
+
+
+def open_cuenta_dialog():
+    """ Abrimos el diálogo de creación de cuenta. """
+
+    # Configuramos el CONTROLADOR
+    view = CuentaDialog("CREAR CUENTA DE USUARIO")
+    dao = CuentaDAO()
+    mod = CuentaEntity()
+
+    ctrl = CuentaDialogController(view, dao, mod)
+
+    # Muestra el diálogo
+    res = ctrl.show_modal()
+
+    if not res.is_success:
+        QMessageBox.warning(
+            None,
+            "INICIALIZACIÓN DE CUENTA",
+            res.error_msg
+        )
+        sys.exit(0)
+
+
+def open_acuario_dialog(id_proyecto: int):
+    """ Abrimos el diálogo del acuario. """
+
+    # Configuramos el CONTROLADOR
+    view = AcuarioDialog("CREAR ACUARIO")
+    dao = AcuarioDAO()
+    mod = AcuarioEntity()
+
+    ctrl = AcuarioDialogController(view, dao, mod)
+    view.frame.combo_proyecto.setValue(id_proyecto)
+
+    # Muestra el diálogo
+    res = ctrl.show_modal()
+    if res.is_success:
+        globales.CONFIG_MANAGER.set_value(
+            section="cuenta",
+            key="acuario_por_defecto",
+            value=res.value.id,
+        )
+
+        if globales.CONFIG_MANAGER.has_changes():
+            globales.CONFIG_MANAGER.save()
 
 
 if __name__ == "__main__":

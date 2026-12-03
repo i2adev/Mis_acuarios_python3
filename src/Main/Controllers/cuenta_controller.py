@@ -2,38 +2,36 @@
 Autor:      Inigo Iturriagaetxebarria
 Fecha:      18/09/2025
 Comentarios:
-    Módulo que contiene la clase controladora de la entidad USUARIO.
+    Módulo que contiene la clase controladora del formulario de login.
 """
 
 from PyQt6.QtWidgets import (QWidget, QMessageBox, QComboBox)
 
+import globales
 from Main.Controllers.base_controller import BaseController
-from Main.Model.DAO.usuario_dao import UsuarioDAO
-from Main.Model.Entities.usuario_entity import UsuarioEntity
+from Main.Model.DAO.cuenta_dao import CuentaDAO
+from Main.Model.Entities.cuenta_entity import CuentaEntity
+from Main.Views.cuenta_dialog import CuentaDialog
 from Services.Result.result import Result
-from Services.Validators.usuario_validator import UsuarioValidator
-from ModuloMaestro.Views.Dialogs.usuario_dialog import UsuarioDialog
+from Services.Validators.usuario_validator import CuentaValidator
 
 
-class UsuarioDialogController(BaseController):
-    """ Controlador del diálogo de usuario. """
+class CuentaDialogController(BaseController):
+    """ Controlador del diálogo de la cuenta de usuario. """
 
-    def __init__(self, view: UsuarioDialog, dao: UsuarioDAO,
-                 mod: UsuarioEntity):
+    def __init__(self, view: CuentaDialog, dao: CuentaDAO,
+                 mod: CuentaEntity):
         """
         Constructor base
 
         Parámetros:
-        :param view: Vista tipo Usuario
-        :param dao: DAO de la entidad UrnaDAO
-        :param mod: Modelo de la entidad UsuarioEntity
+        :param view: Vista tipo Cuenta
+        :param dao: DAO de la entidad Cuenta
+        :param mod: Modelo de la entidad CuentaEntity
         """
 
         # inicializamos la vista y pasamos al constructor padre
         super().__init__(view, dao, mod)
-
-        # Llena los combos
-        # self._fill_combos()
 
         # Inicializamos los eventos
         self.init_basic_handlers()
@@ -43,8 +41,8 @@ class UsuarioDialogController(BaseController):
 
         if self._view.exec():
             # Obtenemos la subcategoría de usuario
-            usuario = self.get_usuario()
-            return Result.success(usuario)
+            cuenta = self.get_cuenta()
+            return Result.success(cuenta)
         else:
             return Result.failure("NO SE HA PODIDO OBTENER LA ENTIDAD.")
 
@@ -55,7 +53,7 @@ class UsuarioDialogController(BaseController):
 
         self.init_imput_handlers()
 
-        if isinstance(self._view, UsuarioDialog):
+        if isinstance(self._view, CuentaDialog):
             self.init_dialog_handlers()
 
     def init_dialog_handlers(self):
@@ -75,21 +73,18 @@ class UsuarioDialogController(BaseController):
             if isinstance(widget, QComboBox):
                 widget.installEventFilter(self)
 
-    def entity_configuration(self) -> UsuarioEntity:
+    def entity_configuration(self) -> CuentaEntity:
         """ Configura la entidad. """
 
-        ent = UsuarioEntity()
-
-        # if self._view.frame.edit_id.text():
-        #     ent.id = int(self._view.frame.edit_id.value())
-        # else:
-        #     ent.id = None
+        ent = CuentaEntity()
 
         ent.nombre = self._view.frame.edit_nombre.text()
         ent.apellido1 = self._view.frame.edit_apellido_1.text()
         ent.apellido2 = self._view.frame.edit_apellido_2.text()
         ent.nick = self._view.frame.edit_nick.text()
-        ent.password = self._view.frame.edit_password.text()
+        ent.has_password = self._view.frame.check_password.isChecked()
+        if ent.has_password:
+            ent.password = self._view.frame.edit_password.text()
 
         return ent
 
@@ -106,20 +101,20 @@ class UsuarioDialogController(BaseController):
         ent = self.entity_configuration()
 
         # Inserta el registro
-        res_urna = self._dao.insert(ent)
-        if not res_urna.is_success:
-            return res_urna
+        res_cuenta = self._dao.insert(ent)
+        if not res_cuenta.is_success:
+            return res_cuenta
 
         # Limpiamos el formulario
         self._clean_view(self._view.frame.edit_nombre)
 
-        return Result.success(res_urna.value)
+        return Result.success(res_cuenta.value)
 
     def validate_view(self):
         """ Valida el formulario. """
 
-        # Válida el nombre del usuario
-        res = UsuarioValidator.validate_nombre(
+        # Válida el nombre de la Cuenta
+        res = CuentaValidator.validate_nombre(
             self._view.frame.edit_nombre
         )
 
@@ -127,8 +122,8 @@ class UsuarioDialogController(BaseController):
             self._view.frame.edit_nombre.setFocus()
             return res
 
-        # Valida el primer apellido del usuario
-        res = UsuarioValidator.validate_primer_apellido(
+        # Valida el primer apellido de la Cuenta
+        res = CuentaValidator.validate_primer_apellido(
             self._view.frame.edit_apellido_1
         )
 
@@ -136,8 +131,8 @@ class UsuarioDialogController(BaseController):
             self._view.frame.edit_apellido_1.setFocus()
             return res
 
-        # Valida el segundo apellido del usuario
-        res = UsuarioValidator.validate_segundo_apellido(
+        # Valida el segundo apellido de la Cuenta
+        res = CuentaValidator.validate_segundo_apellido(
             self._view.frame.edit_apellido_2
         )
 
@@ -145,8 +140,8 @@ class UsuarioDialogController(BaseController):
             self._view.frame.edit_ancho.edit_apellido_2.setFocus()
             return res
 
-        # Válida el nick del usuario
-        res = UsuarioValidator.validate_nick(
+        # Válida el nick de la Cuenta
+        res = CuentaValidator.validate_nick(
             self._view.frame.edit_nick
         )
 
@@ -155,9 +150,10 @@ class UsuarioDialogController(BaseController):
             return res
 
         # Valida la contraseña
-        res = UsuarioValidator.validate_password(
-            self._view.frame.edit_password,
-            self._view.frame.edit_password_2
+        res = CuentaValidator.validate_password(
+            edit_pwd1=self._view.frame.edit_password,
+            edit_pwd2=self._view.frame.edit_password_2,
+            check_pwd=self._view.frame.check_password
         )
 
         if not res.is_success:
@@ -181,7 +177,7 @@ class UsuarioDialogController(BaseController):
             return
 
         # Configuramos la entidad
-        self.usuario_result = UsuarioEntity(
+        self.cuenta_result = CuentaEntity(
             id=res.value,
             num=None,
             nombre=self._view.frame.edit_nombre.text(),
@@ -194,12 +190,12 @@ class UsuarioDialogController(BaseController):
         # Aceptamos el diálogo
         self._view.accept()
 
-    def get_usuario(self):
+    def get_cuenta(self):
         """ Devuelve la categoría de filtro resultante. """
 
-        return self.usuario_result
+        return self.cuenta_result
 
     def dialog_cancel(self):
-        """ Cancela el dialogo. """
+        """ Cancela el diálogo. """
 
         self._view.reject()

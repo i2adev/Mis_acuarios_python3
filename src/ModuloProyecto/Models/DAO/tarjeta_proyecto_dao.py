@@ -31,10 +31,10 @@ class TarjetaProyectoDAO:
 
         sql = (
             """
-            SELECT     P.ID_PROYECTO AS ID,
-                       ROW_NUMBER() OVER(ORDER BY P.ID_PROYECTO) AS NUM,
-                       P.NOMBRE AS NOMBRE,
-                       E.NOMBRE_ESTADO AS ESTADO,
+            SELECT     P.ID_PROYECTO AS ID, --0
+                       ROW_NUMBER() OVER(ORDER BY P.ID_PROYECTO) AS NUM, --1
+                       P.NOMBRE AS NOMBRE, --2
+                       E.NOMBRE_ESTADO AS ESTADO, --3
                        IFNULL(strftime('%d/%m/%Y', P.FECHA_INICIO, 'unixepoch', 'localtime'), '') AS FECHA_INICIO,
                        IFNULL(strftime('%d/%m/%Y', P.FECHA_FIN, 'unixepoch', 'localtime'), '') AS FECHA_FIN,
                        P.MOTIVO_CIERRE AS MOTIVO_CIERRE,
@@ -66,7 +66,7 @@ class TarjetaProyectoDAO:
                         estado=f[3],
                         fecha_inicio=f[4],
                         fecha_fin=f[5],
-                        fotografia=f[6],
+                        fotografia=f[8],
                     )
                     for f in rows
                 ]

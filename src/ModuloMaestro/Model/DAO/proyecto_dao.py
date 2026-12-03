@@ -271,6 +271,44 @@ class ProyectoDAO(BaseDAO):
             return Result.failure(f"[SQLITE ERROR]\n {e}")
 
     # ------------------------------------------------------------------
+    def project_exists(self) -> Result:
+        """
+        Específica sí existe algún proyecto.
+        """
+
+        sql = (
+            """
+            SELECT EXISTS (
+                SELECT 1
+                FROM PROYECTOS
+            ) AS EXISTEN_REGISTROS;
+            """
+        )
+
+        try:
+            with self.db.conn as con:
+                cur = con.cursor()
+                cur.execute(sql)
+                existe = bool(cur.fetchone()[0])
+                return Result.success(existe)
+
+        except sqlite3.IntegrityError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[INTEGRITY ERROR]\n {e}")
+        except sqlite3.OperationalError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[OPERATIONAL ERROR]\n {e}")
+        except sqlite3.ProgrammingError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[PROGRAMMING ERROR]\n {e}")
+        except sqlite3.DatabaseError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[DATABASE ERROR]\n {e}")
+        except sqlite3.Error as e:
+            # traceback.print_exc()
+            return Result.failure(f"[SQLITE ERROR]\n {e}")
+
+    # ------------------------------------------------------------------
     def insert(self, ent: ProyectoEntity) -> Result:
         """
         Inserta un nuevo registro y devuelve el ID generado.

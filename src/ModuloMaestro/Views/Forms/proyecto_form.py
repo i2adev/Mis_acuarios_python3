@@ -156,7 +156,7 @@ class ProyectoForm(QFrame):
         self.date_fin.setObjectName("date_fin")
         self.date_fin.edit_date.setObjectName("date_fin_proyecto")
         self.date_fin.setDisplayFormat("dd/MM/yyyy")
-        # self.date_fin.setObjectName("date_fin")
+        self.date_fin.setObjectName("date_fin")
         self.date_fin.setDate(None)
         self.date_fin.setToolTip(
             """
