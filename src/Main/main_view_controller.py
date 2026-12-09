@@ -36,8 +36,8 @@ class MainViewController(BaseController):
 
         # Inicializamos la vista, la entidad y el DAO
         # self._view = MainView("ACUARIOS DE "
-        #                       f"{globales.CURRENT_USER.nombre.upper()} "
-        #                       f"{globales.CURRENT_USER.apellido1.upper()}")
+        #                       f"{globales.CURRENT_ACCOUNT.nombre.upper()} "
+        #                       f"{globales.CURRENT_ACCOUNT.apellido1.upper()}")
 
         self._view = MainView("MIS ACUARIOS")
         # TODO: Crear e inicializar el DAO que gestiona el dashboard.

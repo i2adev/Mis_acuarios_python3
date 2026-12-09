@@ -8,20 +8,18 @@ Comentarios:
 from pathlib import Path
 from PyQt6.QtCore import QLocale
 
-from Main.Model.Entities.dimension_configuration_entity import \
-    DimensionConfigurationEntity
 from Main.Model.Entities.cuenta_entity import CuentaEntity
 from Services.ConfigManager.config_manager import ConfigManager
 
 # Declaramos el usuario y proyecto
-CURRENT_USER: CuentaEntity | None = None
-CURRENT_PROJECT_ID: int | None = None
-CURRENT_ACUARIUM_ID: int | None = None
+CURRENT_ACCOUNT: CuentaEntity | None = None
+# CURRENT_PROJECT_ID: int | None = None
+# CURRENT_ACUARIUM_ID: int | None = None
 
 CONFIG_MANAGER: ConfigManager | None = None
 
-# Configuración de la aplicacion
-CONF_UNIDADES_DIMENSIONES: DimensionConfigurationEntity | None = None
+# # Configuración de la aplicacion
+# CONF_UNIDADES_DIMENSIONES: DimensionConfigurationEntity | None = None
 
 # Establecemos la configuración local
 LOCALE = QLocale(QLocale.Language.Spanish, QLocale.Country.Spain)

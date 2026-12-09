@@ -12,10 +12,11 @@ import traceback
 from pathlib import Path
 
 from PyQt6.QtGui import QFontDatabase, QIcon
-from PyQt6.QtWidgets import QApplication, QDialog, QMessageBox
+from PyQt6.QtWidgets import QApplication, QMessageBox
 
 import globales
 from Main.Controllers.cuenta_controller import CuentaDialogController
+from Main.Controllers.login_controller import LoginDialogController
 from Main.Model.DAO.base_dao import BaseDAO
 from Main.Views.cuenta_dialog import CuentaDialog
 from Main.main_view_controller import MainViewController
@@ -25,7 +26,7 @@ from Main.Views.login_dialog import LoginDialog
 import os
 
 # Versión del programa
-__version__ = "0.52.1"
+__version__ = "0.52.2"
 
 from ModuloMaestro.Controllers.acuario_dialog_controller import \
     AcuarioDialogController
@@ -98,38 +99,61 @@ def main():
     # Se implementa la copia de la base de datos a fichero sql
     # backup_db()
 
+    # Inicializa la aplicación
+    init_app()
+
     # Arranque inicial
-    # view = LoginDialog()
-    # dao = CuentaDAO()
-    # mod = CuentaEntity()
-    # ctrl = CuentaDialogController(view, dao, mod)
-    # res = ctrl.show_modal()
-
-    # res = QDialog.DialogCode.Accepted
-    #
-    # if res == QDialog.DialogCode.Accepted:
-    #     # Abrir la ventana principal
-    #     ctrl = MainViewController()
-    #     ctrl.show()
-    #
-    #     sys.exit(app.exec())
-    # else:
-    #     # Cancelado → salir de la aplicación
-    #     sys.exit(0)
-
-    # Inicializa la cuenta
-    account_init()
-
-    # Inicializa el proyecto
-    project_init()
-
-    # Inicializa el acuario
-    acuario_init()
 
     ctrl = MainViewController()
     ctrl.show()
 
     sys.exit(app.exec())
+
+
+def login_account():
+    """ Logging en la cuenta. """
+
+    view = LoginDialog()
+    dao = CuentaDAO()
+    mod = CuentaEntity()
+    ctrl = LoginDialogController(view, dao, mod)
+    res = ctrl.show_modal()
+
+    if not res.is_success:
+        print("CANCELADA CREACIÓN DE CUENTA.")
+        # QMessageBox.information(
+        #     None,
+        #     "LOGIN",
+        #     f"HA CANCELADO EL LOGIN.\nSE CERRARÁ LA APLICACIÓN."
+        # )
+        sys.exit(0)
+
+    if res.is_success:
+        QMessageBox.information(
+            None,
+            "LOGIN",
+            f"ACCESO PERMITIDO A '{globales.CURRENT_ACCOUNT.nick}'."
+        )
+
+
+def init_app():
+    """ Inicializa los datos de la aplicación. """
+
+    # Inicializa una cuenta
+    account_init()
+
+    # Login
+    login_account()
+
+    # Inicializa un proyecto
+    project_init()
+
+    # Inicializa un acuario
+    acuario_init()
+
+    # Chequea si la configuración contiene cambios
+    if globales.CONFIG_MANAGER.has_changes():
+        globales.CONFIG_MANAGER.save()
 
 
 def load_directory_fonts(dir_path: str) -> list:
@@ -246,46 +270,46 @@ def acuario_exists() -> Result:
 
 
 def account_init():
-    # Chequea si existe la cuenta creada
-    rec = account_exists()
+    """
+    Inicializa la cuenta de usuario.
+    """
 
+    # Chequeamos si exista una cuenta
+    rec = account_exists()
     if not rec.is_success:
         QMessageBox.warning(
             None,
             "INICIALIZACIÓN DE CUENTA",
-            rec.error_msg
+            (f"{rec.error_msg}\n"
+             "SE CERRARÁ LA APLICACIÓN")
         )
         sys.exit(0)
 
-    # En caso de que no exista
-    if not rec.value:
-        ques = QMessageBox.question(
+    if rec.value:
+        globales.CURRENT_ACCOUNT = CuentaDAO().get_cuenta().value
+    else:
+        res = QMessageBox.information(
             None,
             "INICIALIZACIÓN DE CUENTA",
             (
                 "NO EXISTE NINGUNA CUENTA.\n"
-                "¿DESEA CREAR UNA NUEVA CUENTA?"
+                "A CONTINUACIÓN SE CREARÁ UNO NUEVO."
             ),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.Yes
+            QMessageBox.StandardButton.Ok,
+            QMessageBox.StandardButton.Ok
         )
 
-        if ques == QMessageBox.StandardButton.Yes:
+        if res == QMessageBox.StandardButton.Ok:
             open_cuenta_dialog()
-        else:
-            QMessageBox.information(
-                None,
-                "INICIALIZACIÓN DE CUENTA",
-                "EN CASO DE NO DESEAR CREAR UNA CUENTA, SE SALDRÁ DE LA "
-                "APLICACIÓN"
-            )
-            sys.exit(0)
 
 
 def project_init():
-    """ Inicializa el proyecto. """
+    """
+    Inicializa el proyecto.
+    :param rep: Result que indica si se ha inicializado el proyecto
+    """
 
-    # Chequea sí existe algún proyecto
+    # Se chequea si el proyecto existe
     rep = project_exists()
     if not rep.is_success:
         QMessageBox.warning(
@@ -297,35 +321,29 @@ def project_init():
 
     # En caso de que no exista
     if not rep.value:
-        ques = QMessageBox.question(
+        ques = QMessageBox.information(
             None,
             "INICIALIZACIÓN DE PROYECTO",
             (
                 "NO EXISTE NINGÚN PROYECTO.\n"
-                "¿DESEA CREAR UN NUEVO PROYECTO?"
+                "A CONTINUACIÓN SE CREARÁ UNO NUEVO."
             ),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.Yes
+            QMessageBox.StandardButton.Ok,
+            QMessageBox.StandardButton.Ok
         )
 
-        if ques == QMessageBox.StandardButton.Yes:
+        if ques == QMessageBox.StandardButton.Ok:
             open_proyecto_dialog()
-        else:
-            QMessageBox.information(
-                None,
-                "INICIALIZACIÓN DE PROYECTO",
-                "EN CASO DE NO DESEAR CREAR UN PROYECTO, SE SALDRÁ DE LA "
-                "APLICACIÓN"
-            )
-            sys.exit(0)
 
 
 def acuario_init():
-    """ Inicializa el acuario. """
+    """
+    Inicializa el acuario.
+    :param rea: Result que indica si existe algún acuario creado.
+    """
 
-    # Chequea sí existe algún proyecto
+    # Chequea sí existe algún acuario
     rea = acuario_exists()
-
     if not rea.is_success:
         QMessageBox.warning(
             None,
@@ -336,31 +354,23 @@ def acuario_init():
 
     # En caso de que no exista
     if not rea.value:
-        ques = QMessageBox.question(
+        ques = QMessageBox.information(
             None,
             "INICIALIZACIÓN DE ACUARIO",
             (
                 "NO EXISTE NINGÚN ACUARIO\n"
-                "¿DESEA CREAR UN NUEVO ACUARIO?"
+                "A CONTINUACIÓN SE CREARÁ UNO NUEVO."
             ),
-            QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
-            QMessageBox.StandardButton.Yes
+            QMessageBox.StandardButton.Ok,
+            QMessageBox.StandardButton.Ok
         )
 
-        if ques == QMessageBox.StandardButton.Yes:
+        if ques == QMessageBox.StandardButton.Ok:
             id_proyecto = globales.CONFIG_MANAGER.get_value(
                 section="cuenta",
                 key="proyecto_por_defecto",
             )
             open_acuario_dialog(id_proyecto)
-        else:
-            QMessageBox.information(
-                None,
-                "INICIALIZACIÓN DE ACUARIO",
-                "EN CASO DE NO DESEAR CREAR UN ACUARIO, SE SALDRÁ DE LA "
-                "APLICACIÓN"
-            )
-            sys.exit(0)
 
 
 def open_proyecto_dialog():
@@ -381,9 +391,6 @@ def open_proyecto_dialog():
             key="proyecto_por_defecto",
             value=res.value.id,
         )
-
-        if globales.CONFIG_MANAGER.has_changes():
-            globales.CONFIG_MANAGER.save()
 
 
 def open_cuenta_dialog():
@@ -406,6 +413,9 @@ def open_cuenta_dialog():
             res.error_msg
         )
         sys.exit(0)
+    else:
+        if ent := res.value:
+            globales.CURRENT_ACCOUNT = ent
 
 
 def open_acuario_dialog(id_proyecto: int):
@@ -427,9 +437,6 @@ def open_acuario_dialog(id_proyecto: int):
             key="acuario_por_defecto",
             value=res.value.id,
         )
-
-        if globales.CONFIG_MANAGER.has_changes():
-            globales.CONFIG_MANAGER.save()
 
 
 if __name__ == "__main__":

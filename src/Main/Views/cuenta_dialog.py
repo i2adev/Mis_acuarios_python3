@@ -11,7 +11,6 @@ from PyQt6.QtWidgets import QApplication, QWidget
 
 from Main.Views.base_dialog import BaseDialog
 from ModuloConsigfuracion.Views.Forms.cuenta_form import CuentaForm
-from ModuloMaestro.Views.Forms.image_form import ImageForm
 
 
 class CuentaDialog(BaseDialog):

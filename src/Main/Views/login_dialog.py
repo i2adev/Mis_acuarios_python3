@@ -10,7 +10,8 @@ from pathlib import Path
 
 from PyQt6.QtCore import Qt, QSize
 from PyQt6.QtGui import QPixmap, QCursor
-from PyQt6.QtWidgets import (QDialog, QVBoxLayout, QFrame, QSizePolicy,
+from PyQt6.QtWidgets import (QDialog, QHBoxLayout, QVBoxLayout, QFrame,
+                             QSizePolicy,
                              QPushButton, QLabel, QSpacerItem,
                              QApplication, QLineEdit, QWidget)
 import globales
@@ -54,16 +55,12 @@ class LoginDialog(QDialog):
             """
         )
 
-        self.layout_footer = QVBoxLayout()  # Layout pie de formulario
+        self.layout_footer = QHBoxLayout()  # Layout pie de formulario
 
         # Controles del frame
         ## Imagen
         self.label_image = QLabel()
         self.label_image.setPixmap(
-            #
-            # print(f"Existe el archivo: "
-            #       f"{(Path(globales.PATH_IMAGES) / "cuenta.png").exists()}"))
-
             QPixmap(str(Path(globales.PATH_IMAGES) / "cuenta.png")).scaled(
                 QSize(100, 100),
                 Qt.AspectRatioMode.KeepAspectRatio,
@@ -101,12 +98,6 @@ class LoginDialog(QDialog):
         self.button_cancel.setCursor(
             QCursor(Qt.CursorShape.PointingHandCursor))
 
-        ## Botón Crear usuario
-        self.button_crear_usuario = QPushButton("CREAR NUEVO USUARIO")
-        self.button_crear_usuario.setFlat(True)
-        self.button_crear_usuario.setCursor(
-            QCursor(Qt.CursorShape.PointingHandCursor))
-
     def build_layout(self):
         """ Construye el layout de la ventana """
 
@@ -133,7 +124,6 @@ class LoginDialog(QDialog):
         # Configulamos el layout del pie de formulario
         self.layout_footer.addWidget(self.button_entrar)
         self.layout_footer.addWidget(self.button_cancel)
-        self.layout_footer.addWidget(self.button_crear_usuario)
 
         # Cargamos los layout en la ventana
         self.layout_main.addWidget(self.frame_form)

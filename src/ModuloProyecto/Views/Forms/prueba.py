@@ -283,10 +283,10 @@ class Window(QWidget):
         if aquarium is None:
             return
 
-        print("ID:", aquarium.id)
-        print("Nombre:", aquarium.nombre)
-        print("Proyecto:", aquarium.proyecto)
-        print("Volumen:", aquarium.volumen)
+        # print("ID:", aquarium.id)
+        # print("Nombre:", aquarium.nombre)
+        # print("Proyecto:", aquarium.proyecto)
+        # print("Volumen:", aquarium.volumen)
 
 
 # ============================================================

@@ -1,6 +1,17 @@
 ﻿/===============================================================================
 FECHA		DESCRIPCIÓN
 ----------  --------------------------------------------------------------------
+03/11/2026  SE AÑADE LA LÓGICA DE CONTRASEÑA DE INICIO AL PROGRAMA.
+            -   DONE:   SE MODIFICA EL CONTROLADOR DE LA CUENTA PARA DAR
+                        FUNCIONALIDAD A LOS CHECKBOXES.
+            -   DONE:   SE MODIFICA EL MAIN PARA CREAR EL INICIALIZADOR DE LA
+                        APLICACIÓN.
+                -   DONE:   SE CREA EL INICIALIZADOR DE LA CUENTA.
+                -   DONE:   SE CREA EL INICIALIZADOR DEL PROYECTO.
+                -   DONE:   SE CREA EL INICIALIZADOR DEL ACUARIO.
+                -   DONE:   SE CREA EL LOGIN SI SE NECESITA UNA CONTRASEÑA.
+                    -   DONE:   SE MODIFICA EL FORMULARIO DEL LOGGIN.
+
 30/11/2026  SE MODIFICA EL INICIO DE ARRANQUE PARA QUE EN EL ARRANQUE, EN
             CASO DEE QUE NO EXISTA NINGÚN PROYECTO, PREGUNTE AL USUARIO SI
             DESEA CREAR UNO. EN CASO AFIRMATIVO, SE CREARÁ UNO.

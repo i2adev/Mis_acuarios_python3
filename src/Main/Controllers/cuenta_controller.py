@@ -33,6 +33,16 @@ class CuentaDialogController(BaseController):
         # inicializamos la vista y pasamos al constructor padre
         super().__init__(view, dao, mod)
 
+        # Desactivamos los campos de contraseña
+        self._setDisabledControl(
+            layout=self._view.frame.layout_password_1,
+            disabled=True
+        )
+        self._setDisabledControl(
+            layout=self._view.frame.layout_password_2,
+            disabled=True
+        )
+
         # Inicializamos los eventos
         self.init_basic_handlers()
 
@@ -44,7 +54,7 @@ class CuentaDialogController(BaseController):
             cuenta = self.get_cuenta()
             return Result.success(cuenta)
         else:
-            return Result.failure("NO SE HA PODIDO OBTENER LA ENTIDAD.")
+            return Result.failure("SE HA CANCELADO LA CREACIÓN DE LA CUENTA.")
 
     def init_basic_handlers(self):
         """
@@ -62,6 +72,10 @@ class CuentaDialogController(BaseController):
         # Botones
         self._view.button_accept.clicked.connect(self.dialog_accept)
         self._view.button_cancel.clicked.connect(self.dialog_cancel)
+
+        # Checkboxes
+        self._view.frame.check_password.toggled.connect(
+            self.check_pwd_changed)
 
     def init_imput_handlers(self):
         """ Inicializa los controles de entrada. """
@@ -161,6 +175,28 @@ class CuentaDialogController(BaseController):
             return res
 
         return Result.success(0)
+
+    def check_pwd_changed(self):
+        check = self.sender()
+
+        if check.isChecked():
+            self._setDisabledControl(
+                layout=self._view.frame.layout_password_1,
+                disabled=False
+            )
+            self._setDisabledControl(
+                layout=self._view.frame.layout_password_2,
+                disabled=False
+            )
+        else:
+            self._setDisabledControl(
+                layout=self._view.frame.layout_password_1,
+                disabled=True
+            )
+            self._setDisabledControl(
+                layout=self._view.frame.layout_password_2,
+                disabled=True
+            )
 
     def dialog_accept(self):
         """ Se acepta el diálogo. """

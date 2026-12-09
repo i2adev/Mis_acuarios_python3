@@ -370,6 +370,9 @@ class BaseDAO(ABC):
                 )
 
             db.conn.commit()
+
+            cursor.execute("VACUUM;")
+
             return Result.success(
                 f"✅ {len(tablas)} tablas limpiadas correctamente."
             )

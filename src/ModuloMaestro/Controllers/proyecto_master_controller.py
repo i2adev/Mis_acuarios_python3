@@ -149,7 +149,7 @@ class ProyectoMasterController(ProyectoController):
             return
 
         # Obtiene los datos
-        self._pag.get_filtered_list_by_id(pattern, globales.CURRENT_USER.id)
+        self._pag.get_filtered_list_by_id(pattern, globales.CURRENT_ACCOUNT.id)
 
         # Cargamos la tabla
         self._fill_tableview(self._view.data_table, self._pag._total_data)

@@ -78,6 +78,58 @@ class CuentaDAO(BaseDAO):
             return Result.failure(f"[SQLITE ERROR]\n {e}")
 
     # ------------------------------------------------------------------
+    def get_cuenta(self) -> Result:
+        """
+        Obtiene la cuenta
+        :return: Una entidad de cuenta sin el password.
+        """
+
+        sql = (
+            """
+            SELECT ID_USUARIO,
+                   NOMBRE,
+                   PRIMER_APELLIDO,
+                   SEGUNDO_APELLIDO,
+                   NICK_USUARIO,
+                   HAS_PASSWORD
+            FROM   CUENTA;
+            """
+        )
+
+        try:
+            with self.db.conn as con:
+                cur = con.cursor()
+                cur.execute(sql)
+                row = cur.fetchone()
+
+                cuenta = CuentaEntity(
+                    id=row["ID_USUARIO"],
+                    nombre=row["NOMBRE"],
+                    apellido1=row["PRIMER_APELLIDO"],
+                    apellido2=row["SEGUNDO_APELLIDO"],
+                    nick=row["NICK_USUARIO"],
+                    has_password=row["HAS_PASSWORD"],
+                )
+
+                return Result.success(cuenta)
+
+        except sqlite3.IntegrityError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[INTEGRITY ERROR]\n {e}")
+        except sqlite3.OperationalError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[OPERATIONAL ERROR]\n {e}")
+        except sqlite3.ProgrammingError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[PROGRAMMING ERROR]\n {e}")
+        except sqlite3.DatabaseError as e:
+            # traceback.print_exc()
+            return Result.failure(f"[DATABASE ERROR]\n {e}")
+        except sqlite3.Error as e:
+            # traceback.print_exc()
+            return Result.failure(f"[SQLITE ERROR]\n {e}")
+
+    # ------------------------------------------------------------------
     def insert(self, ent: CuentaEntity) -> Result:
         """
         Inserta un nuevo registro y devuelve el ID generado.
@@ -208,10 +260,11 @@ class CuentaDAO(BaseDAO):
             # traceback.print_exc()
             return Result.failure(f"[SQLITE ERROR]\n {e}")
 
-    def get_validated_user(self, nick: str, pwd: str) -> Result:
+    def get_validated_account(self, nick: str, pwd: str) -> Result:
         """
-        Obtiene el usuario con el nick especificado.
-        :param nick: Nick del usuario
+        Obtiene la cuenta con el nick especificado.
+        :param nick: Nick de la cuenta
+        :param pwd: Password dea la cuenta
         """
 
         sql = (
@@ -221,6 +274,7 @@ class CuentaDAO(BaseDAO):
                     PRIMER_APELLIDO AS APELLIDO1,
                     SEGUNDO_APELLIDO AS APELLIDO2,
                     NICK_USUARIO AS NICK,
+                    HAS_PASSWORD AS HAS_PASSWORD,
                     PASSWORD AS PASSWORD
             FROM    CUENTA
             WHERE   NICK_USUARIO = :nick;
@@ -237,7 +291,7 @@ class CuentaDAO(BaseDAO):
                 if not row:
                     return Result.failure("ERROR DE AUTENTICACIÓN")
 
-                usuario = CuentaEntity(
+                cuenta = CuentaEntity(
                     id=row["ID"],
                     nombre=row["NOMBRE"],
                     apellido1=row["APELLIDO1"],
@@ -247,8 +301,8 @@ class CuentaDAO(BaseDAO):
                     password=row["PASSWORD"])
 
                 # Validamos las credencfiales
-                if self.verify_password(pwd, usuario.password):
-                    return Result.success(usuario)
+                if self.verify_password(pwd, cuenta.password):
+                    return Result.success(cuenta)
                 else:
                     return Result.failure("ERROR DE AUTENTICACIÓN")
 

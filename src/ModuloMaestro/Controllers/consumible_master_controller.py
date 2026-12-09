@@ -142,7 +142,7 @@ class ConsumibleMasterController(ConsumibleController):
 
         # Variables
         pattern = self._view.edit_patron.text()
-        user = globales.CURRENT_USER.id
+        user = globales.CURRENT_ACCOUNT.id
         total_records = self._pag.records
 
         # Condiciones de salida
