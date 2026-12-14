@@ -6,6 +6,7 @@ Comentarios:
 """
 import os
 import sys
+import copy
 
 from PyQt6.QtCore import QProcess
 from PyQt6.QtWidgets import QApplication, QFrame, QMessageBox
@@ -13,6 +14,8 @@ from PyQt6.QtWidgets import QApplication, QFrame, QMessageBox
 import globales
 from CustomControls.boton_lateral import BotonLateral
 from Main.Controllers.base_controller import BaseController
+from Main.Model.DAO.cuenta_dao import CuentaDAO
+from Main.Model.Entities.cuenta_entity import CuentaEntity
 from ModuloConsigfuracion.Models.DAO.unidad_kh_dao import UnidadesKHDAO
 from ModuloConsigfuracion.Models.DAO.unidades_caudal_dao import \
     UnidadesCaudalDAO
@@ -55,10 +58,13 @@ class ConfiguracionController(BaseController):
     def __init__(self, view: ModuloConfiguracionView,
                  dao: ConfiguracionDAO,
                  entity: ConfiguracionEntity):
+
         # Llama al constructor base
         super().__init__(view, dao, entity)
 
         # Inicializa las variables
+        self.edited_account = copy.deepcopy(globales.CURRENT_ACCOUNT)
+
         self._combos_config = (
             self._view.frame_cuenta.combo_proyecto,
             self._view.frame_cuenta.combo_acuario,
@@ -83,8 +89,8 @@ class ConfiguracionController(BaseController):
         # Selecciona el primer frame
         self.select_secction(self._view.section_list[0][0].objectName())
 
-        # Llenar los combos asincronamente
-        self.load_combos_async()
+        # Carga los datos de la configuración
+        self.load_config_data()
 
         # Inicializa los handlers
         self.init_handlers()
@@ -102,8 +108,28 @@ class ConfiguracionController(BaseController):
         self._view.button_cerrar.clicked.connect(
             self.cerrar_formulario
         )
+        self._view.button_save.clicked.connect(self.save_config_values)
+
+        # Checkboxes
+        self._view.frame_cuenta.check_password.toggled.connect(
+            self.check_pwd_changed
+        )
 
         # Eventos de los combos
+        ## Botones
+        self._view.frame_cuenta.edit_nombre.editingFinished.connect(
+            self._on_editing_finished
+        )
+        self._view.frame_cuenta.edit_apellido_1.editingFinished.connect(
+            self._on_editing_finished
+        )
+        self._view.frame_cuenta.edit_apellido_2.editingFinished.connect(
+            self._on_editing_finished
+        )
+        self._view.frame_cuenta.edit_nick.editingFinished.connect(
+            self._on_editing_finished
+        )
+
         ## Cuenta
         self._view.frame_cuenta.combo_proyecto.currentIndexChanged.connect(
             self.on_proyecto_changed)
@@ -203,45 +229,102 @@ class ConfiguracionController(BaseController):
                 key="densidad")
         )
 
+    def _on_editing_finished(self):
+        edit = self.sender()
+        match edit.control_name:
+            case "nombre":
+                self.edited_account.nombre = edit.value()
+            case "primer_apellido":
+                self.edited_account.apellido1 = edit.value()
+            case "segundo_apellido":
+                self.edited_account.apellido2 = edit.value()
+            case "nick_usuario":
+                self.edited_account.nick = edit.value()
+            case _:
+                pass
+
+    def check_pwd_changed(self):
+        check = self.sender()
+
+        # Cambiamos la cuenta
+        self.edited_account.has_password = (
+            self._view.frame_cuenta.check_password.isChecked()
+        )
+
+        # Controlamos el estado de los controles subyacentes
+        if check.isChecked():
+            self._setDisabledControl(
+                layout=self._view.frame_cuenta.layout_password_1,
+                disabled=False
+            )
+            self._setDisabledControl(
+                layout=self._view.frame_cuenta.layout_password_2,
+                disabled=False
+            )
+        else:
+            self._setDisabledControl(
+                layout=self._view.frame_cuenta.layout_password_1,
+                disabled=True
+            )
+            self._setDisabledControl(
+                layout=self._view.frame_cuenta.layout_password_2,
+                disabled=True
+            )
+
     def cerrar_formulario(self):
         """ Cierra el formulario. """
 
         # Detecta los cambios realizados en la configuracxión
-        if globales.CONFIG_MANAGER.has_changes():
+        if (globales.CONFIG_MANAGER.has_changes()
+                or globales.CURRENT_ACCOUNT.has_password != self.edited_account):
             res = QMessageBox.question(
                 self._view,
                 self._view.window_title,
                 (
                     "SE HAN REALIZADO CAMBIOS EN LA CONFIGURACIÓN.\n"
-                    "¿DESEA GUARDAR LOS CAMBIOS?"
+                    "¿DESEA SALIR SIN GUARDAR CAMBIOS?"
                 ),
                 QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
                 QMessageBox.StandardButton.Yes
             )
 
             if res == QMessageBox.StandardButton.Yes:
-                self.save_config()
+                self._view.close()
+            else:
+                return
 
-        self._view.close()
+    def save_config_values(self):
+        """ Guarda los valores de configuración. """
 
-    def save_config(self, to_exit: bool = False):
-        """
-        Guarda la configuración en el archivo JSON.
-        :param to_exit: Boleano que indica si se sale de la aplicación.
-        """
+        # Inicialmos las variables
+        bool_account = False
+        bool_config = False
 
-        # Guarda el archivo
-        if not globales.CONFIG_MANAGER.save():
-            QMessageBox.warning(
+        # Si hay cambios se actualizan los datos de la cuenta
+        if globales.CURRENT_ACCOUNT != self.edited_account:
+            QMessageBox.information(
                 self._view,
                 self._view.window_title,
-                "ERROR EN EL GUARDADO DE LA CONFIGURACIÓN"
+                f"ORIGINAL: {globales.CURRENT_ACCOUNT}\n"
+                f"NUEVA: {self.edited_account}"
             )
-            return
-
-        if to_exit:
-            QApplication.quit()
+            bool_account = self.save_account(self.edited_account)
         else:
+            QMessageBox.information(
+                self._view,
+                self._view.window_title,
+                f"ORIGINAL: {globales.CURRENT_ACCOUNT}\n"
+                f"NUEVA: {self.edited_account}"
+            )
+
+        # Si hay cambio sen el resto de las configuraciones, se actualiza el
+        # JSON
+        if globales.CONFIG_MANAGER.has_changes():
+            bool_config = self.save_config()
+
+        # Si se ha escrito alguna de las configuraciones, se solicita el
+        # reinicio de la aplicación.
+        if bool_account or bool_config:
             res = QMessageBox.question(
                 self._view,
                 self._view.window_title,
@@ -253,6 +336,57 @@ class ConfiguracionController(BaseController):
 
             if res == QMessageBox.StandardButton.Yes:
                 self.reiniciar_programa()
+
+    def save_account(self, ent: CuentaEntity) -> bool:
+        """
+        Guarda los valores de la cuenta en la base de datos.
+        :param ent: CuentaEntity a guardar.
+        :returns bool: True si se modifica la cuenta y False si se produce
+            un error
+        """
+
+        res = CuentaDAO().update(ent)
+        if not res.is_success:
+            QMessageBox.warning(
+                self._view,
+                self._view.window_title,
+                res.error_msg
+            )
+            return False
+        else:
+            return True
+
+    def save_config(self) -> bool:
+        """
+        Guarda la configuración en el archivo JSON.
+        :param to_exit: Booleano que indica si se sale de la aplicación.
+        """
+
+        # Guarda el archivo
+        if not globales.CONFIG_MANAGER.save():
+            QMessageBox.warning(
+                self._view,
+                self._view.window_title,
+                "ERROR EN EL GUARDADO DE LA CONFIGURACIÓN"
+            )
+            return False
+        else:
+            return True
+
+        # if to_exit:
+        #     QApplication.quit()
+        # else:
+        #     res = QMessageBox.question(
+        #         self._view,
+        #         self._view.window_title,
+        #         ("PARA QUE LOS CAMBIOS SEAN EFECTIVOS, DEBE REINICIAR LA "
+        #          "APLICACIÓN.\n¿DESEA REINICIAR LA APLICACIÓN?"),
+        #         QMessageBox.StandardButton.Yes | QMessageBox.StandardButton.No,
+        #         QMessageBox.StandardButton.Yes,
+        #     )
+        #
+        #     if res == QMessageBox.StandardButton.Yes:
+        #         self.reiniciar_programa()
 
     def change_config_value(self, section, key):
         combo = self.sender()
@@ -502,6 +636,47 @@ class ConfiguracionController(BaseController):
                             "proyecto_por_defecto"
                         )
                     )
+
+    def load_config_data(self):
+        """
+        Carga los datos de configuración.
+        """
+
+        # Carga de los datos de la cuenta
+        self.load_account_data()
+
+        # Carga asíncrona de los datos de los combos
+        self.load_combos_async()
+
+    def load_account_data(self):
+        """
+        Carga los datos de la cuenta dew usuario.
+        """
+
+        # Nombre
+        self._view.frame_cuenta.edit_nombre.setValue(
+            globales.CURRENT_ACCOUNT.nombre
+        )
+
+        # Primer apellido
+        self._view.frame_cuenta.edit_apellido_1.setValue(
+            globales.CURRENT_ACCOUNT.apellido1
+        )
+
+        # Segundo apellido
+        self._view.frame_cuenta.edit_apellido_2.setValue(
+            globales.CURRENT_ACCOUNT.apellido2
+        )
+
+        # Nick del usuario
+        self._view.frame_cuenta.edit_nick.setValue(
+            globales.CURRENT_ACCOUNT.nick
+        )
+
+        # Necesita contraseña
+        self._view.frame_cuenta.check_password.setChecked(
+            bool(globales.CURRENT_ACCOUNT.has_password)
+        )
 
     def reiniciar_programa(self):
         """ Reinicia la aplicación con otra instancia de la aplicación. """

@@ -26,7 +26,7 @@ from Main.Views.login_dialog import LoginDialog
 import os
 
 # Versión del programa
-__version__ = "0.52.2"
+__version__ = "0.53.0"
 
 from ModuloMaestro.Controllers.acuario_dialog_controller import \
     AcuarioDialogController
@@ -102,8 +102,6 @@ def main():
     # Inicializa la aplicación
     init_app()
 
-    # Arranque inicial
-
     ctrl = MainViewController()
     ctrl.show()
 
@@ -120,20 +118,19 @@ def login_account():
     res = ctrl.show_modal()
 
     if not res.is_success:
-        print("CANCELADA CREACIÓN DE CUENTA.")
-        # QMessageBox.information(
-        #     None,
-        #     "LOGIN",
-        #     f"HA CANCELADO EL LOGIN.\nSE CERRARÁ LA APLICACIÓN."
-        # )
-        sys.exit(0)
-
-    if res.is_success:
         QMessageBox.information(
             None,
             "LOGIN",
-            f"ACCESO PERMITIDO A '{globales.CURRENT_ACCOUNT.nick}'."
+            f"HA CANCELADO EL LOGIN.\nSE CERRARÁ LA APLICACIÓN."
         )
+        sys.exit(0)
+
+    # if res.is_success:
+    #     QMessageBox.information(
+    #         None,
+    #         "LOGIN",
+    #         f"ACCESO PERMITIDO A '{globales.CURRENT_ACCOUNT.nick}'."
+    #     )
 
 
 def init_app():
@@ -143,7 +140,8 @@ def init_app():
     account_init()
 
     # Login
-    login_account()
+    if globales.CURRENT_ACCOUNT.has_password:
+        login_account()
 
     # Inicializa un proyecto
     project_init()
@@ -385,7 +383,14 @@ def open_proyecto_dialog():
 
     # Muestra el diálogo
     res = ctrl.show_modal()
-    if res.is_success:
+    if not res.is_success:
+        QMessageBox.warning(
+            None,
+            "INICIALIZACIÓN DE PROYECTO",
+            res.error_msg
+        )
+        sys.exit(0)
+    else:
         globales.CONFIG_MANAGER.set_value(
             section="cuenta",
             key="proyecto_por_defecto",
@@ -431,7 +436,14 @@ def open_acuario_dialog(id_proyecto: int):
 
     # Muestra el diálogo
     res = ctrl.show_modal()
-    if res.is_success:
+    if not res.is_success:
+        QMessageBox.warning(
+            None,
+            "INICIALIZACIÓN DE ACUARIO",
+            res.error_msg
+        )
+        sys.exit(0)
+    else:
         globales.CONFIG_MANAGER.set_value(
             section="cuenta",
             key="acuario_por_defecto",

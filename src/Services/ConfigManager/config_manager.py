@@ -355,7 +355,7 @@ class ConfigManager:
     # GUARDADO
     # ---------------------------------------------------------
 
-    def save(self):
+    def save(self) -> bool:
         """
         Guarda la configuración en el archivo JSON.
 

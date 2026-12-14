@@ -189,7 +189,7 @@ class CuentaDAO(BaseDAO):
                    PRIMER_APELLIDO = :apellido1,
                    SEGUNDO_APELLIDO = :apellido2,
                    NICK_USUARIO = :nick,
-                   HAS_PASSWORD = :has_p
+                   HAS_PASSWORD = :has_p,
                    PASSWORD = :password
              WHERE ID_USUARIO = :id;
             """

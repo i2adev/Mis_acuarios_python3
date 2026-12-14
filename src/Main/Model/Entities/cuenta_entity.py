@@ -25,3 +25,22 @@ class CuentaEntity(BaseEntity):
     def __str__(self):
         return f"{self.apellido1.upper()} {self.apellido2.upper()}, " \
                f"{self.nombre.upper()}"
+
+    def __eq__(self, other):
+        if not isinstance(other, CuentaEntity):
+            return NotImplemented
+
+        return (self.nombre == other.nombre
+                and self.apellido1 == other.apellido1
+                and self.apellido2 == other.apellido2
+                and self.nick == other.nick
+                and self.has_password == other.has_password)
+
+    def __hash__(self):
+        return hash((
+            self.nombre,
+            self.apellido1,
+            self.apellido2,
+            self.nick,
+            self.has_password
+        ))

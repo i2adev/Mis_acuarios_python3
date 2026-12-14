@@ -109,4 +109,5 @@ class ProyectoDialogController(ProyectoController):
             proyecto = self._get_proyecto()
             return Result.success(proyecto)
         else:
-            return Result.failure("EL USUARIO CANCELO LA INSERCIÓN")
+            return Result.failure("EL USUARIO CANCELO LA INSERCIÓN DE "
+                                  "PROYECTO.")

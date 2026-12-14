@@ -1,6 +1,30 @@
 ﻿/===============================================================================
 FECHA		DESCRIPCIÓN
 ----------  --------------------------------------------------------------------
+10/12/2026  SE IMPLEMENTA LA CARGA DE LOS DATROS DE LA CUENTA.
+            -   DONE:   SE MODIFICA LA FUNCIÓN __eq__ DE LA CLASE CUENTAENTITY
+                        PARA COMPARAR TODOS LOS CAMPOS SALVO EL PASSWORD.
+            -   DONE:   TAMBIÉN SE MODIFICA EL METODO __hash__ PARA PODER
+                        IMPLEMENTARLO EN COLECCIONES.
+            -   DONE:   SE CARGAN LOS DATOS EN EL FORMULARIO DE CUENTA (SALVO
+                        LA CONTRASEÑA).
+
+            SE MODIFICA LA ESCRITURA DEL ARCHIVO DE CONFIGURACIÓN Y EL REGISTRO
+            DE LA CUENTA.
+            -   DONE:   SE MODIFICA EL CONTROLADOR.
+                -   DONE:   SE AÑADEN LOS HANDLERS DE LOS CUADROS DE TEXTO DE
+                            LA SECCIÓN DE LA CUENTA PARA REGISTRAR LAS
+                            MODIFICACIONES DE LOS DATOS.
+                -   DONE:   SE MODIFICA EL HANDLER QUE CAPTURA EL CAMBIO DEL
+                            CHECKBOS DE LA CONTRASEÑA PARA REGISTRAR EL CAMBIO
+                            EN LA ENTIDAD.
+                -   DONE:   SE AÑADE EL HANDLER PARA EL GUARDADO DE LA
+                            APLICACIÓN.
+
+            BUG FIXES:
+            -   DONE:   ERROR AL INSERTAR UNA URNA DESDE EL ACUARIO, SE ABRE 2
+                        VECES EL DIALOGO DE URNA.
+
 03/11/2026  SE AÑADE LA LÓGICA DE CONTRASEÑA DE INICIO AL PROGRAMA.
             -   DONE:   SE MODIFICA EL CONTROLADOR DE LA CUENTA PARA DAR
                         FUNCIONALIDAD A LOS CHECKBOXES.
