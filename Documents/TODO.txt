@@ -1,6 +1,17 @@
 ﻿/===============================================================================
 FECHA		DESCRIPCIÓN
 ----------  --------------------------------------------------------------------
+15/12/2026  SE IMPLEMENTA EL ORDEN DE TABULACIÓN DEL FORMULARIO DE
+            CONFIGURACIÓN.
+            -   POST:   SE IMPLEMENTA EL ORDEN DE TABULACIÓN DE LOS CONTROLES
+                        DE LA CUENTA.
+            -   POST:   SE IMPLEMENTA EL ORDEN DE TABULACIÓN DE LOS CONTROLES
+                        DE LAS UNIDADES.
+
+            BUG FIXES:
+            -   DONE:   SE CORRIGE EL BUG DE LA ACTUALIZACIÓN DE CUENTA EN LA
+                        BASE DE DATOS.
+
 10/12/2026  SE IMPLEMENTA LA CARGA DE LOS DATROS DE LA CUENTA.
             -   DONE:   SE MODIFICA LA FUNCIÓN __eq__ DE LA CLASE CUENTAENTITY
                         PARA COMPARAR TODOS LOS CAMPOS SALVO EL PASSWORD.

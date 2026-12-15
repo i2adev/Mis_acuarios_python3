@@ -26,7 +26,7 @@ from Main.Views.login_dialog import LoginDialog
 import os
 
 # Versión del programa
-__version__ = "0.53.0"
+__version__ = "0.52.4"
 
 from ModuloMaestro.Controllers.acuario_dialog_controller import \
     AcuarioDialogController
@@ -59,6 +59,8 @@ sys.excepthook = excepthook
 # Entrada al programa
 def main():
     """ Punto de entrada a la aplicación """
+
+    __version__ = "0.52.4"
 
     # ELimina la característica de DirectDraw en windows
     os.environ["QT_QPA_PLATFORM"] = "windows:nodirectwrite"

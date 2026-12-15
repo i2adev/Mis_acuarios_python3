@@ -91,7 +91,8 @@ class CuentaDAO(BaseDAO):
                    PRIMER_APELLIDO,
                    SEGUNDO_APELLIDO,
                    NICK_USUARIO,
-                   HAS_PASSWORD
+                   HAS_PASSWORD,
+                   PASSWORD
             FROM   CUENTA;
             """
         )
@@ -109,6 +110,7 @@ class CuentaDAO(BaseDAO):
                     apellido2=row["SEGUNDO_APELLIDO"],
                     nick=row["NICK_USUARIO"],
                     has_password=row["HAS_PASSWORD"],
+                    password=row["PASSWORD"]
                 )
 
                 return Result.success(cuenta)
@@ -150,7 +152,8 @@ class CuentaDAO(BaseDAO):
             "apellido2": ent.apellido2,
             "nick": ent.nick,
             "has_p": ent.has_password,
-            "password": self.hash_password(ent.password)
+            "password": self.hash_password(ent.password) if
+                self.hash_password else None
         }
 
         try:
@@ -201,7 +204,8 @@ class CuentaDAO(BaseDAO):
             "apellido2": ent.apellido2,
             "nick": ent.nick,
             "has_p": ent.has_password,
-            "password": self.hash_password(ent.password)
+            "password": self.hash_password(
+                ent.password) if ent.has_password else None
         }
 
         try:

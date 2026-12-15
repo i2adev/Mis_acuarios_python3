@@ -1,5 +1,7 @@
 ﻿CHANGELOG:
 ================================================================================
+0.52.4  SE CORRIGE EL ERROR DE AUTENTICACIÓN.
+
 0.52.3  SE MODIFICA LA CARGA DE LA CONFIGURACIÓN PARA QUE CARGUE LOS DATOS DE
         LA CUENTA.
 

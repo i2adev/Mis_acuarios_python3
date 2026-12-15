@@ -13,7 +13,7 @@ from Main.Model.DAO.cuenta_dao import CuentaDAO
 from Main.Model.Entities.cuenta_entity import CuentaEntity
 from Main.Views.cuenta_dialog import CuentaDialog
 from Services.Result.result import Result
-from Services.Validators.usuario_validator import CuentaValidator
+from Services.Validators.cuenta_validator import CuentaValidator
 
 
 class CuentaDialogController(BaseController):
@@ -124,7 +124,7 @@ class CuentaDialogController(BaseController):
 
         return Result.success(res_cuenta.value)
 
-    def validate_view(self):
+    def validate_view(self) -> Result:
         """ Valida el formulario. """
 
         # Válida el nombre de la Cuenta
