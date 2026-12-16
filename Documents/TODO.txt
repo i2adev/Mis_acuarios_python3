@@ -1,6 +1,179 @@
 ﻿/===============================================================================
 FECHA		DESCRIPCIÓN
 ----------  --------------------------------------------------------------------
+16/12/2026  SE MODIFICAN LOS CONTROLES DE LOS VALORES NUMÉRICOS DE LAS UNIDADES
+            DE LOS DISTINTOS FORMULARIOS:
+            -   DONE: ACUARIO:
+                -   DONE: VOLUMEN.
+
+            -   DONE: EQUIPO CONTROL TEMPERATURA:
+                -   DONE: CONSUMO.
+                -   DONE: TEMPERATURA MÍNIMA.
+                -   DONE: TEMPERATURA MÁXIMA.
+
+            -   DONE: ESPECIE ANIMAL:
+                -   DONE: TEMPERATURA MÍNIMA.
+                -   DONE: TEMPERATURA MÁXIMA.
+                -   DONE: PH MÍNIMA.
+                -   DONE: PH MÁXIMA.
+                -   DONE: KH MÍNIMA.
+                -   DONE: KH MÁXIMA.
+                -   DONE: GH MÍNIMA.
+                -   DONE: GH MÁXIMA.
+                -   DONE: TAMAÑO ADULTO.
+
+            -   DONE: FILTRO:
+                -   DONE: VOLUMEN MÍNIMO.
+                -   DONE: VOLUMEN MÁXIMO.
+                -   DONE: CONSUMO FILTRO.
+                -   DONE: CONSUMO CALENTADOR.
+                -   DONE: DIMENSIONES - ALTO.
+                -   DONE: DIMENSIONES - ANCHO.
+                -   DONE: DIMENSIONES - FONDO.
+                -   DONE: COLUMEN MATERIAL FILTRANTE.
+                -   DONE: ALTURA MAXIMA DE BOMBEO.
+                -   DONE: CAUDAL.
+                -   DONE: TAMAÑO ADULTO.
+
+            -   DONE: ESPECIE VEGETAL:
+                -   DONE: TEMPERATURA MÍNIMA.
+                -   DONE: TEMPERATURA MÁXIMA.
+                -   DONE: PH MÍNIMA.
+                -   DONE: PH MÁXIMA.
+                -   DONE: KH MÍNIMA.
+                -   DONE: KH MÁXIMA.
+                -   DONE: GH MÍNIMA.
+                -   DONE: GH MÁXIMA.
+
+           -    DONE: ILUMINACIONES:
+                -   DONE: POTENCIA.
+                -   DONE: FLUJO LUMINICO..
+                -   DONE: TEMPERATURA DE COLOR.
+                -   DONE: LONGITUD.
+                -   DONE: ANCHURA.
+
+           -    DONE: URNAS:
+                -   DONE: ANCHO.
+                -   DONE: PROFUNDO..
+                -   DONE: ALTO.
+                -   DONE: GROSOR CRISTAL.
+                -   DONE: VOLUMEN TANQUE.
+
+            SE MODIFICAN LOS LOS CAMPOS DE LA BASE DE DATOS:
+            -   DONE: ACUARIO:
+                -   DONE: VOLUMEN.
+
+            -   DONE: EQUIPO CONTROL TEMPERATURA:
+                -   DONE: CONSUMO.
+                -   DONE: TEMPERATURA MÍNIMA.
+                -   DONE: TEMPERATURA MÁXIMA.
+
+            -   DONE: ESPECIE ANIMAL:
+                -   DONE: TEMPERATURA MÍNIMA.
+                -   DONE: TEMPERATURA MÁXIMA.
+                -   DONE: PH MÍNIMA.
+                -   DONE: PH MÁXIMA.
+                -   DONE: KH MÍNIMA.
+                -   DONE: KH MÁXIMA.
+                -   DONE: GH MÍNIMA.
+                -   DONE: GH MÁXIMA.
+                -   DONE: TAMAÑO ADULTO.
+
+            -   DONE: FILTRO:
+                -   DONE: VOLUMEN MÍNIMO.
+                -   DONE: VOLUMEN MÁXIMO.
+                -   DONE: CONSUMO FILTRO.
+                -   DONE: CONSUMO CALENTADOR.
+                -   DONE: DIMENSIONES - ALTO.
+                -   DONE: DIMENSIONES - ANCHO.
+                -   DONE: DIMENSIONES - FONDO.
+                -   DONE: COLUMEN MATERIAL FILTRANTE.
+                -   DONE: ALTURA MAXIMA DE BOMBEO.
+                -   DONE: CAUDAL.
+                -   DONE: TAMAÑO ADULTO.
+
+            -   DONE: ESPECIE VEGETAL:
+                -   DONE: TEMPERATURA MÍNIMA.
+                -   DONE: TEMPERATURA MÁXIMA.
+                -   DONE: PH MÍNIMA.
+                -   DONE: PH MÁXIMA.
+                -   DONE: KH MÍNIMA.
+                -   DONE: KH MÁXIMA.
+                -   DONE: GH MÍNIMA.
+                -   DONE: GH MÁXIMA.
+
+
+           -    DONE: ILUMINACIONES:
+                -   DONE: POTENCIA.
+                -   DONE: FLUJO LUMINICO..
+                -   DONE: TEMPERATURA DE COLOR.
+                -   DONE: LONGITUD.
+                -   DONE: ANCHURA.
+
+           -    DONE: URNAS:
+                -   DONE: ANCHO.
+                -   DONE: PROFUNDO..
+                -   DONE: ALTO.
+                -   DONE: GROSOR CRISTAL.
+                -   DONE: VOLUMEN TANQUE.
+
+            SE MODIFICAN LAS ENTIDADES:
+            -   DONE: ACUARIO:
+                -   DONE: VOLUMEN.
+
+            -   DONE: EQUIPO CONTROL TEMPERATURA:
+                -   DONE: CONSUMO.
+                -   DONE: TEMPERATURA MÍNIMA.
+                -   DONE: TEMPERATURA MÁXIMA.
+
+            -   DONE: ESPECIE ANIMAL:
+                -   DONE: TEMPERATURA MÍNIMA.
+                -   DONE: TEMPERATURA MÁXIMA.
+                -   DONE: PH MÍNIMA.
+                -   DONE: PH MÁXIMA.
+                -   DONE: KH MÍNIMA.
+                -   DONE: KH MÁXIMA.
+                -   DONE: GH MÍNIMA.
+                -   DONE: GH MÁXIMA.
+                -   DONE: TAMAÑO ADULTO.
+
+            -   DONE: FILTRO:
+                -   DONE: VOLUMEN MÍNIMO.
+                -   DONE: VOLUMEN MÁXIMO.
+                -   DONE: CONSUMO FILTRO.
+                -   DONE: CONSUMO CALENTADOR.
+                -   DONE: DIMENSIONES - ALTO.
+                -   DONE: DIMENSIONES - ANCHO.
+                -   DONE: DIMENSIONES - FONDO.
+                -   DONE: COLUMEN MATERIAL FILTRANTE.
+                -   DONE: ALTURA MAXIMA DE BOMBEO.
+                -   DONE: CAUDAL.
+                -   DONE: TAMAÑO ADULTO.
+
+            -   DONE: ESPECIE VEGETAL:
+                -   DONE: TEMPERATURA MÍNIMA.
+                -   DONE: TEMPERATURA MÁXIMA.
+                -   DONE: PH MÍNIMA.
+                -   DONE: PH MÁXIMA.
+                -   DONE: KH MÍNIMA.
+                -   DONE: KH MÁXIMA.
+                -   DONE: GH MÍNIMA.
+                -   DONE: GH MÁXIMA.
+
+           -    DONE: ILUMINACIONES:
+                -   DONE: POTENCIA.
+                -   DONE: FLUJO LUMINICO..
+                -   DONE: TEMPERATURA DE COLOR.
+                -   DONE: LONGITUD.
+                -   DONE: ANCHURA.
+
+           -    DONE: URNAS:
+                -   DONE: ANCHO.
+                -   DONE: PROFUNDO..
+                -   DONE: ALTO.
+                -   DONE: GROSOR CRISTAL.
+                -   DONE: VOLUMEN TANQUE.
+
 15/12/2026  SE IMPLEMENTA EL ORDEN DE TABULACIÓN DEL FORMULARIO DE
             CONFIGURACIÓN.
             -   POST:   SE IMPLEMENTA EL ORDEN DE TABULACIÓN DE LOS CONTROLES

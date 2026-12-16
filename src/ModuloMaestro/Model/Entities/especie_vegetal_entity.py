@@ -27,10 +27,10 @@ class EspecieVegetalEntity(BaseEntity):
     nombre_comun: str | None = None
     ph_min: float | None = None
     ph_max: float | None = None
-    kh_min: int | None = None
-    kh_max: int | None = None
-    gh_min: int | None = None
-    gh_max: int | None = None
+    kh_min: float | None = None
+    kh_max: float | None = None
+    gh_min: float | None = None
+    gh_max: float | None = None
     temp_min: float | None = None
     temp_max: float | None = None
     origen: str | None = None

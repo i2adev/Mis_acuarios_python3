@@ -183,7 +183,7 @@ class FiltroForm(QFrame):
             """
         )
 
-        self.edit_vol_min_acuario = IntLineEdit(
+        self.edit_vol_min_acuario = DoubleLineEdit(
             control_name="VOLUMEN MÍNIMO DEL ACUARIO",
             units="LITROS",
             min_value=5,
@@ -197,7 +197,7 @@ class FiltroForm(QFrame):
             """
         )
 
-        self.edit_vol_max_acuario = IntLineEdit(
+        self.edit_vol_max_acuario = DoubleLineEdit(
             control_name="VOLUMEN MÁXIMO DEL ACUARIO",
             units="LITROS",
             min_value=10,
@@ -211,7 +211,7 @@ class FiltroForm(QFrame):
             """
         )
 
-        self.edit_consumo_filtro = IntLineEdit(
+        self.edit_consumo_filtro = DoubleLineEdit(
             control_name="CONSUMO DEL FILTRO",
             units="VATIOS",
             min_value=5,
@@ -225,7 +225,7 @@ class FiltroForm(QFrame):
             """
         )
 
-        self.edit_consumo_calentador = IntLineEdit(
+        self.edit_consumo_calentador = DoubleLineEdit(
             control_name="CONSUMO DEL CALENTADOR",
             units="VATIOS",
             min_value=15,
@@ -269,7 +269,7 @@ class FiltroForm(QFrame):
             """
         )
 
-        self.edit_caudal = IntLineEdit(
+        self.edit_caudal = DoubleLineEdit(
             control_name="CAUDAL DEL FILTRO",
             units="LITROS/HORA",
             min_value=50,

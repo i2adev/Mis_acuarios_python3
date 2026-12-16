@@ -19,9 +19,9 @@ class IluminacionEntity(BaseEntity):
     id_marca: int | None = None
     modelo: str | None = None
     num_serie: str | None = None
-    potencia: int | None = None
-    flujo_luminico: int | None = None
-    temperatura: int | None = None
+    potencia: float | None = None
+    flujo_luminico: float | None = None
+    temperatura: float | None = None
     vida_util: int | None = None
     longitud: float | None = None
     anchura: float | None = None

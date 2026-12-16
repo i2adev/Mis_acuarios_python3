@@ -60,7 +60,7 @@ sys.excepthook = excepthook
 def main():
     """ Punto de entrada a la aplicación """
 
-    __version__ = "0.52.4"
+    __version__ = "0.52.5"
 
     # ELimina la característica de DirectDraw en windows
     os.environ["QT_QPA_PLATFORM"] = "windows:nodirectwrite"

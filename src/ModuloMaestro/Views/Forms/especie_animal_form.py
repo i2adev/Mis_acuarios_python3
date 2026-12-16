@@ -378,7 +378,7 @@ class EspecieAnimalForm(QFrame):
         ## KH mínimo
         self.layout_kh_min = QVBoxLayout()
         self.label_kh_min = QLabel("MÍN.")
-        self.edit_kh_min = IntLineEdit(
+        self.edit_kh_min = DoubleLineEdit(
             control_name="KH MÍNIMO",
             min_value=0,
             max_value=30,
@@ -398,7 +398,7 @@ class EspecieAnimalForm(QFrame):
         ## KH máximo
         self.layout_kh_max = QVBoxLayout()
         self.label_kh_max = QLabel("MÁX.")
-        self.edit_kh_max = IntLineEdit(
+        self.edit_kh_max = DoubleLineEdit(
             control_name="KH MÁXIMO",
             min_value=0,
             max_value=30,
@@ -418,7 +418,7 @@ class EspecieAnimalForm(QFrame):
         ## GH mínimo
         self.layout_gh_min = QVBoxLayout()
         self.label_gh_min = QLabel("MÍN.")
-        self.edit_gh_min = IntLineEdit(
+        self.edit_gh_min = DoubleLineEdit(
             control_name="GH MÍNIMO",
             min_value=0,
             max_value=40,
@@ -438,7 +438,7 @@ class EspecieAnimalForm(QFrame):
         ## GH máximo
         self.layout_gh_max = QVBoxLayout()
         self.label_gh_max = QLabel("MÁX.")
-        self.edit_gh_max = IntLineEdit(
+        self.edit_gh_max = DoubleLineEdit(
             control_name="GH MÁXIMO",
             min_value=0,
             max_value=40,
@@ -500,7 +500,7 @@ class EspecieAnimalForm(QFrame):
         ## Talla
         self.layout_talla = QVBoxLayout()
         self.label_talla = QLabel(f"TALLA ({self.u_talla})")
-        self.edit_talla = IntLineEdit(
+        self.edit_talla = DoubleLineEdit(
             control_name="TALLA",
             min_value=1,
             max_value=200,

@@ -9,6 +9,7 @@ import sys
 
 import globales
 from CustomControls.combo_box import ComboBox
+from CustomControls.double_line_edit import DoubleLineEdit
 from CustomControls.int_line_edit import IntLineEdit
 from CustomControls.nullable_date_edit import NullableDateEdit
 from PyQt6.QtCore import Qt
@@ -136,10 +137,10 @@ class AcuarioForm(QFrame):
             adelante al acuario se le referira con este campo."""
         )
 
-        self.edit_vol_neto = IntLineEdit(control_name="VOLUMEN NETO",
-                                         units="LITROS",
-                                         min_value=10,
-                                         max_value=2_000)
+        self.edit_vol_neto = DoubleLineEdit(control_name="VOLUMEN NETO",
+                                            units="LITROS",
+                                            min_value=10,
+                                            max_value=2_000)
         self.edit_vol_neto.setObjectName("edit_vol_neto")
         self.edit_vol_neto.setToolTip(
             f"""

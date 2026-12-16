@@ -14,6 +14,7 @@ from PyQt6.QtWidgets import QFrame, QLabel, QLineEdit, QPlainTextEdit, \
 
 import globales
 from CustomControls.combo_box import ComboBox
+from CustomControls.double_line_edit import DoubleLineEdit
 from CustomControls.int_line_edit import IntLineEdit
 from CustomControls.plain_text_edit import PlainTextEdit
 from CustomControls.str_line_edit import StrLineEdit
@@ -123,7 +124,7 @@ class UrnaForm(QFrame):
             """
         )
 
-        self.edit_ancho = IntLineEdit(
+        self.edit_ancho = DoubleLineEdit(
             control_name="ANCHO",
             min_value=10,
             max_value=1_000,
@@ -139,7 +140,7 @@ class UrnaForm(QFrame):
             """
         )
 
-        self.edit_profundo = IntLineEdit(
+        self.edit_profundo = DoubleLineEdit(
             control_name="PROFUNDIDAD",
             min_value=10,
             max_value=1_000,
@@ -155,7 +156,7 @@ class UrnaForm(QFrame):
             """
         )
 
-        self.edit_alto = IntLineEdit(
+        self.edit_alto = DoubleLineEdit(
             control_name="ALTO",
             min_value=10,
             max_value=1_000,
@@ -172,7 +173,7 @@ class UrnaForm(QFrame):
             """
         )
 
-        self.edit_grosor = IntLineEdit(
+        self.edit_grosor = DoubleLineEdit(
             control_name="GROSOR CRISTAL",
             min_value=2,
             max_value=1_000,
@@ -186,7 +187,7 @@ class UrnaForm(QFrame):
             """
         )
 
-        self.edit_volumen = IntLineEdit(
+        self.edit_volumen = DoubleLineEdit(
             control_name="VOLUMEN TANQUE",
             min_value=10,
             max_value=1_000,

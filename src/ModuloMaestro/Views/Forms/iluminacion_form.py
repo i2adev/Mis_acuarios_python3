@@ -190,7 +190,7 @@ class IluminacionForm(QFrame):
             """
         )
 
-        self.edit_flujo_luminico = IntLineEdit(
+        self.edit_flujo_luminico = DoubleLineEdit(
             control_name="FLUJO LUMÍNICO",
             min_value=5,
             max_value=200,
@@ -204,7 +204,7 @@ class IluminacionForm(QFrame):
             """
         )
 
-        self.edit_temperatura = IntLineEdit(
+        self.edit_temperatura = DoubleLineEdit(
             control_name="TEMPERATURA",
             min_value=4_000,
             max_value=12_000,

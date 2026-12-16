@@ -18,11 +18,11 @@ class UrnaEntity(BaseEntity):
     num: int | None = None
     id_marca: int | None = None
     modelo: str | None = None
-    anchura: int | None = None
-    profundidad: int | None = None
-    altura: int | None = None
-    grosor_cristal: int | None = None
-    volumen_tanque: int | None = None
+    anchura: float | None = None
+    profundidad: float | None = None
+    altura: float | None = None
+    grosor_cristal: float | None = None
+    volumen_tanque: float | None = None
     id_material: int | None = None
     descripcion: str | None = None
 

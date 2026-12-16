@@ -20,7 +20,7 @@ class AcuarioEntity(BaseEntity):
     nombre: str | None = None
     id_urna: int | None = None
     id_tipo: int | None = None
-    volumen_neto: int | None = None
+    volumen_neto: float | None = None
     fecha_montaje: int | None = None
     fecha_inicio_ciclado: int | None = None
     fecha_fin_ciclado: int | None = None
